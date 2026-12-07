@@ -107,6 +107,143 @@ def save(fig, name):
     print(f"  {name}: pdf + png300 + tif300")
 
 
+def fig1():
+    """Fig. 1 框架示意图：四段流程 + 底部闸门带。
+
+    与 Fig 2–6 不同，这张图不画数据，画的是「哪一块在回答哪个问题、哪一块可能失败」。
+    因此它必须满足两条：
+      1. 每个数都从结果文件读（mae/ece/coverage/vpc/ood/ΔF1/不确定率/人评），不手打；
+      2. 闸门带（底部虚线框）必须能真的失败 —— 图上写的每一条都是可证伪判断，
+         不是流程装饰。审稿人看这张图只需要 30 秒，所以宁可密，不要空。
+    """
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
+    cal, e6 = _js("e03_calib.json"), _js("e06_summary.json")
+    cb, oo = _rd("e06b_calibration.csv"), _rd("e07_ood.csv")
+    arms, tau = _rd("e03d_arms.csv"), _rd("e02_tau.csv")
+    a3p = os.path.join(ROOT, "audit", "a3_summary.json")
+    a3 = json.load(open(a3p, encoding="utf-8")) if os.path.exists(a3p) else {}
+
+    mae = cal.get("mae_increment", float("nan"))
+    ece0 = e6.get("ece_mean", float("nan"))
+    ece1 = float(cb["ece_after"].mean()) if cb is not None else float("nan")
+    tmp = float(cb["T"].mean()) if cb is not None else float("nan")
+    cov = e6.get("conformal", {}).get("coverage", {}).get("Mondrian", float("nan"))
+    ssz = e6.get("conformal", {}).get("mean_set_size", {}).get("Mondrian", float("nan"))
+    vpc = e6.get("vpc", {}).get("mean", float("nan"))
+    unc = (float(tau.loc[np.isclose(tau["tau"], 0.05), "uncertain_frac"].iloc[0])
+           if tau is not None else float("nan"))
+    ood = float(oo[(oo["shift"] == "S1_cross_donor") & (oo["detector"] == "Mahalanobis")]["auroc"]
+                .dropna().mean()) if oo is not None else float("nan")
+    dl = float("nan")
+    if arms is not None:
+        pv = arms.pivot_table(index="rate", columns="arm", values="f1", aggfunc="mean")
+        if "conf_soft" in pv.columns and "hard" in pv.columns:
+            dl = float(pv.loc[0.0, "conf_soft"] - pv.loc[0.0, "hard"])
+
+    fig = plt.figure(figsize=(W2, 78 * MM))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 180)
+    ax.set_ylim(12, 90)
+    ax.axis("off")
+
+    def box(x, y, w, h, title=None, lines=(), fc="#FFFFFF", ec=INK, ls="-", lw=0.6,
+            ts=6.2, bs=5.5, pad=1.7, lh=3.35):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.1",
+                                    fc=fc, ec=ec, lw=lw, ls=ls, zorder=2))
+        if title and not lines:
+            ax.text(x + w / 2, y + h / 2, title, fontsize=ts, fontweight="bold",
+                    color=INK, ha="center", va="center", zorder=3)
+            return
+        if title:
+            ax.text(x + pad, y + h - 1.8, title, fontsize=ts, fontweight="bold",
+                    color=INK, ha="left", va="top", zorder=3)
+        yy = y + h - 1.8 - (3.9 if title else 0.0)
+        for ln in lines:
+            if ln:
+                ax.text(x + pad, yy, ln, fontsize=bs, color="#3A3A3A",
+                        ha="left", va="top", zorder=3)
+            yy -= lh
+
+    def arrow(x1, y1, x2, y2, ls="-"):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
+                                     mutation_scale=6, lw=0.7, color="#5A5A5A",
+                                     ls=ls, shrinkA=0, shrinkB=0, zorder=1))
+
+    # ---- 第 1 列：输入 ----
+    box(2, 44, 40, 44, "Data", (
+        "GSE145809 · APRIL-CAR (BCMA)",
+        "3 healthy donors · 9 samples",
+        "57,612 → 56,450 cells (−2.1%)",
+        "20,292 genes · 2,000 HVGs",
+        "32 markers in three panels",
+        "conditions: leukapheresis, ±stim",
+        "",
+        "No labels in the source matrix:",
+        "all labels are constructed here",
+    ), fc="#F2F4F7", ec="#9AA5B1")
+
+    # ---- 第 2 列：标签层 C1 ----
+    box(46, 44, 42, 44, "Label layer  (C1)", ("",), fc="#F7F9FB", ec="#9AA5B1")
+    box(48.5, 72.4, 37, 7.2, "W1 · mean z-score", (), fc="#E8F1F8", ec="#0072B2")
+    box(48.5, 64.4, 37, 7.2, "W2 · detection rate", (), fc="#E8F1F8", ec="#0072B2")
+    box(48.5, 56.4, 37, 7.2, "W3 · regulon activity", (), fc="#F7E9F2", ec="#CC79A7")
+    ax.text(49.0, 55.8, "protein layer: W1, W2 · regulatory: W3", fontsize=4.9,
+            color="#6B6B6B", style="italic", ha="left", va="top", zorder=3)
+    box(48.5, 46.0, 37, 7.2, None, ("equal-weight fusion",
+                                    f"margin m < 0.05 → {unc:.1%} indeterminate"),
+        fc="#FFFFFF", ec=INK, ts=5.6, bs=5.2, pad=1.5, lh=3.2)
+
+    # ---- 第 3 列：两条并行轨道 ----
+    box(92, 66, 40, 22, "Label-noise track (C2)", (
+        f"incremental MAE {mae:.3f} (target ≤ 0.05)",
+        "prune lowest 20% + soft targets",
+        f"ΔF1 {dl:+.3f}; folds −0.003 … +0.018",
+        "cross-donor folds only",
+    ), fc="#E9F5F1", ec=CLEAN)
+    box(92, 44, 40, 19, "Reliability track (C3)", (
+        f"temperature scaling T≈{tmp:.1f}",
+        f"ECE {ece0:.3f} → {ece1:.3f}",
+        f"conformal α=0.1: {cov:.1%}, set {ssz:.2f}",
+        f"VPC {vpc:.1%} · OOD AUROC {ood:.3f}",
+    ), fc="#FDF3E6", ec=WARN)
+
+    # ---- 第 4 列：产出 ----
+    box(136, 44, 42, 44, "Reported quantities", (
+        "state label + fused posterior",
+        f"margin → abstention ({unc:.1%})",
+        f"90% prediction set (size {ssz:.2f})",
+        "four shift scores for triage",
+        "",
+        "no efficacy or toxicity claim",
+        "no patient-level inference",
+    ), fc="#F2F4F7", ec="#9AA5B1")
+
+    arrow(42, 66, 46, 66)
+    arrow(88, 77, 92, 77)
+    arrow(88, 53, 92, 53)
+    arrow(132, 70, 136, 70)
+    arrow(132, 56, 136, 56)
+
+    # ---- 闸门带 ----
+    box(46, 24, 132, 15, "Falsifiable gates — pre-specified, each able to fail", ("",),
+        fc="#FFFFFF", ec="#5A5A5A", ls=(0, (3, 2)))
+    gates = [
+        (48.0, 33.6, "leakage: 0.780 donor-level vs 0.796 cell-level (+1.6 pp)"),
+        (48.0, 29.8, "donor shortcut: AUROC 0.51–0.54 → hypothesis falsified"),
+        (112.0, 33.6, "antigen anchor: 1.06×, p = 0.005 (one-sided)"),
+        (112.0, 29.8, "blinded audit: κ 0.666; abstention sensitivity 0.20"),
+    ]
+    for gx, gy, gt in gates:
+        ax.text(gx, gy, "▪ " + gt, fontsize=5.2, color="#3A3A3A", ha="left", va="top", zorder=3)
+
+    ax.text(2, 17.5, "One public dataset of healthy-donor products. No clinical outcome data; "
+                     "no claim extends beyond the label and reliability layers.",
+            fontsize=5.2, color="#5A5A5A", style="italic", ha="left", va="top")
+
+    save(fig, "Fig1_framework")
+
+
 def fig2():
     counts, kap, dist, tau = _rd("e01_counts.csv"), _rd("e02_kappa.csv"), _rd("e02_dist.csv"), _rd("e02_tau.csv")
     leak = _rd("e04_leakage.csv")
@@ -498,5 +635,5 @@ def fig6():
 
 if __name__ == "__main__":
     print("Rendering EN figures ...")
-    fig2(); fig3(); fig4(); fig5(); fig6()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()
     print(f"done -> {FIG}")

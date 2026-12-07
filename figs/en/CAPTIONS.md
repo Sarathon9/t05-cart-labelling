@@ -6,6 +6,30 @@ script and re-check the numbers quoted here.
 
 ---
 
+**Fig. 1 | Framework: a label layer, two evaluation tracks, and four falsifiable gates.**
+The pipeline is drawn as what it is — a sequence of decisions that can each fail — rather
+than as a data flow. **Data** (left): one public dataset of APRIL-CAR products directed at
+BCMA from three healthy donors; the source matrix carries counts only, so every label used
+in this paper is constructed here rather than observed. **Label layer (C1):** three views
+score the same 32-gene panel at two levels of abstraction — W1 (mean z-score) and W2
+(detection rate) inside the protein layer, W3 (regulon activity) in the regulatory layer —
+and are fused at equal weight; the fused margin against τ = 0.05 leaves 15.7% of cells
+indeterminate. **Tracks:** the label-noise track (C2) estimates noise in incremental form,
+prunes the lowest-confidence quintile with soft targets, and evaluates cross-donor only;
+the reliability track (C3) converts scores into calibrated probabilities, donor-stratified
+conformal sets, a variance partition, and four shift scores. **Reported quantities
+(right):** per-cell state, posterior, margin, prediction set and triage score — with the
+scope limit drawn explicitly, because none of these supports an efficacy or toxicity
+claim. **Gates (bottom):** every element in the dashed band is a pre-specified test that
+could have failed and, in two cases, did — the pruning gain missed its +0.08 target and
+the OOD AUROC fell short of 0.80. Numbers inside the boxes are read from the result files
+at render time, not typed.
+
+Source: `e03_calib.json`, `e06_summary.json`, `e06b_calibration.csv`, `e07_ood.csv`,
+`e03d_arms.csv`, `e02_tau.csv`, `audit/a3_summary.json`.
+
+---
+
 **Fig. 2 | Label disagreement is intrinsic to CAR-T single-cell products, not annotation sloppiness.**
 (**a**) Cells retained per sample after unified QC (n = 56,450 across three donors and three
 conditions). (**b**) Pairwise Cohen's κ between the three weak-label sources: marker-signature

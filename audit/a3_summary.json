@@ -1,0 +1,20 @@
+{
+  "n_unique_product": 552,
+  "kappa4": 0.6661,
+  "p_o4": 0.7663,
+  "kappa3_both_commit": 0.8698,
+  "n_both_commit": 345,
+  "consensus_n": 320,
+  "fused_vs_consensus": 0.7781,
+  "W1_vs_consensus": 0.7906,
+  "W2_vs_consensus": 0.7281,
+  "W3_vs_consensus": 0.4219,
+  "n_disagreements": 129,
+  "weighted": {
+    "human_uncertain": 0.1792,
+    "abstain_sensitivity": 0.2022,
+    "abstain_specificity": 0.8556,
+    "fused_correct_given_consensus": 0.8027
+  },
+  "note": "product-side, 800 unique cells; vote-layer weights 13.6/51.7/34.7; see audit/a3_fair.md"
+}

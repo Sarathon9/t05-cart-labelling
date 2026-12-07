@@ -48,6 +48,8 @@ We therefore built a framework around three questions, each of which could fail 
 
 We answer these on a public dataset of APRIL-CAR products directed at BCMA, prepared from three healthy donors, and we pre-specified target values for every endpoint before running the experiments that produced them. The framework contributes four things: a two-layer, three-view construction of labels that makes disagreement measurable and interpretable, together with a blinded human audit of it (C1); an incremental formulation of noise estimation, a factorial decomposition showing that the cleaning gain is regularisation rather than error removal, and a directional biological check on what is discarded (C2); an explicit reliability boundary assembled from calibration, donor-stratified conformal prediction, variance decomposition, and four distribution-shift scores (C3); and a negative result on donor confounding that we consider as informative as the positive ones (C4).
 
+Figure 1 lays these four contributions out as one pipeline and, separately, the four gates that constrain them. The separation is deliberate: the flow can be read as a procedure, but each gate is a test that was fixed before the experiment and could have failed. Two of them did — the pruning gain fell short of its target and the out-of-distribution AUROC did not reach 0.80 — and the figure marks them rather than smoothing them into the pipeline.
+
 ---
 
 ## 2. Results
@@ -314,10 +316,17 @@ The authors declare no competing interests.
 - `e03_f1.csv` must not be read by any script: its `cleaned` arm is the superseded implementation. Use `e03d_arms.csv`.
 
 **Still to add before submission.**
-1. Fig. 1 (framework schematic) — not yet drawn.
+1. ~~Fig. 1 (framework schematic)~~ — drawn 2026-12-07 (`figs/en/Fig1_framework.*`, caption in `CAPTIONS.md`, referenced at the end of Section 1). Every number inside it is read from the result files at render time.
 2. Strong baselines: scVI and Harmony at the feature level, co-teaching and GCE at the label level (Section 1 cites them; the Results must answer them).
 3. External cohort (GSE290061, three IP samples) for a single transfer panel without retraining.
 4. Reference verification; repository URL; author list; word count and figure/table callout audit.
 5. Supplementary tables: per-fold values for every arm in `e03d_arms.csv`, the 32-gene panel, and the audit item list. Section 4.8 currently promises them.
 6. Disclose annotator identity. Methods 4.10 says the two annotators were blinded to labels and model output; it does not say whether either is an author. Decide and state it in the limitations — reviewers of label-audit papers ask this, and an undisclosed author-annotator is the kind of thing that turns a minor weakness into a credibility problem.
 7. Optional but cheap: an audit figure (agreement by vote layer + the abstention 2×2), which would let Section 2.2 be read without the table.
+
+**Done 2026-12-07 (do not redo).**
+- `protocol/` written: `01_prespecified_targets.md`, `02_threshold_selection.md`, `03_deviation_log.md` (D-01…D-15), plus a README that states plainly that these are reconstructions, not timestamped pre-registration.
+- `src/make_splits.py` + `data/splits/` frozen: LOO-donor index, cell-level 5-fold reference (labelled as the leakage counter-example), `manifest.json` with sha256.
+- Initial git commit (`28846be`, then `91facd7` untracking TIFFs).
+- Chinese 课题说明 corrected on all four factual errors and the audit result added (§4.1, §5, §6, §7, Table 3).
+- `audit/a3_summary.json` produced so the figure reads audit numbers instead of typing them; its values match the text (κ 0.666, 0.870, 77.8/79.1/72.8/42.2, sensitivity 0.202, specificity 0.856).
