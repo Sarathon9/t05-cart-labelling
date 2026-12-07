@@ -16,5 +16,19 @@
     "abstain_specificity": 0.8556,
     "fused_correct_given_consensus": 0.8027
   },
-  "note": "product-side, 800 unique cells; vote-layer weights 13.6/51.7/34.7; see audit/a3_fair.md"
+  "note": "product-side, 800 unique cells; vote-layer weights 13.6/51.7/34.7; see audit/a3_fair.md",
+  "error_rate_by_vote_layer": {
+    "1": {
+      "n": 62,
+      "fused_err": 0.5484
+    },
+    "2": {
+      "n": 162,
+      "fused_err": 0.1605
+    },
+    "3": {
+      "n": 96,
+      "fused_err": 0.1146
+    }
+  }
 }

@@ -244,7 +244,79 @@ def fig1():
     save(fig, "Fig1_framework")
 
 
+def fig7():
+    """Fig. 7 人评：一致率按票层、四口径与人工共识的吻合、弃答规则 2×2。
+
+    这张图的作用是让 §2.2 不必依赖表格：读图即可得到三个判断——
+    错标集中在 1 票层、融合标签≈蛋白层而远离调控层、弃答规则漏得比误得多。
+    数值全部取自 audit/a3_summary.json（由 audit 原始 CSV 重算后写出）。
+    """
+    pth = os.path.join(ROOT, "audit", "a3_summary.json")
+    if not os.path.exists(pth):
+        print("  [skip] audit/a3_summary.json missing")
+        return
+    a3 = json.load(open(pth, encoding="utf-8"))
+    lay = a3.get("error_rate_by_vote_layer", {})
+    w = a3.get("weighted", {})
+
+    fig, ax = plt.subplots(1, 3, figsize=(W2, 2.25),
+                           gridspec_kw={"width_ratios": [1, 1.05, 0.95], "wspace": 0.42})
+
+    # (a) 按票层的融合标签错误率
+    a = ax[0]
+    ks = [k for k in ("1", "2", "3") if k in lay]
+    vals = [lay[k]["fused_err"] * 100 for k in ks]
+    ns = [lay[k]["n"] for k in ks]
+    bars = a.bar(ks, vals, color=[HARD, "#7FA8C9", "#0072B2"][:len(ks)],
+                 width=0.62, edgecolor="white", linewidth=0.4)
+    for b, v, n in zip(bars, vals, ns):
+        a.text(b.get_x() + b.get_width() / 2, v + 1.6, f"{v:.0f}%",
+               ha="center", va="bottom", fontsize=6.0, color=INK)
+        a.text(b.get_x() + b.get_width() / 2, 2, f"n={n}", ha="center",
+               va="bottom", fontsize=5.2, color="white")
+    a.set_ylim(0, 68)
+    a.set_xlabel("Views agreeing with the fused label (votes)")
+    a.set_ylabel("Human-confirmed error rate (%)")
+    panel(a, "a", "Errors concentrate in the one-vote layer")
+
+    # (b) 四个口径与人工共识的吻合率
+    b = ax[1]
+    names = ["Fused", "W1", "W2", "W3"]
+    keys = ["fused_vs_consensus", "W1_vs_consensus", "W2_vs_consensus", "W3_vs_consensus"]
+    vv = [a3.get(k, float("nan")) * 100 for k in keys]
+    cols = [CLEAN, "#56B4E9", "#56B4E9", "#CC79A7"]
+    bb = b.bar(names, vv, color=cols, width=0.62, edgecolor="white", linewidth=0.4)
+    for r, v in zip(bb, vv):
+        b.text(r.get_x() + r.get_width() / 2, v + 1.6, f"{v:.0f}%",
+               ha="center", va="bottom", fontsize=6.0, color=INK)
+    b.axhline(50, ls=":", color="k", lw=0.6)
+    b.set_ylim(0, 100)
+    b.set_ylabel("Agreement with human consensus (%)")
+    b.set_xlabel(f"Against annotator consensus (n = {a3.get('consensus_n', '?')})")
+    panel(b, "b", "Fused ≈ protein layer, far from regulon")
+
+    # (c) 弃答规则 2×2（人判为参照）
+    c = ax[2]
+    hit = w.get("abstain_sensitivity", float("nan")) * 100
+    fp = (1 - w.get("abstain_specificity", float("nan"))) * 100
+    c.bar([0, 1], [hit, fp], color=[CLEAN, WARN], width=0.55,
+          edgecolor="white", linewidth=0.4)
+    for x_, v in zip([0, 1], [hit, fp]):
+        c.text(x_, v + 1.6, f"{v:.0f}%", ha="center", va="bottom", fontsize=6.0, color=INK)
+    c.set_xticks([0, 1], ["Human\nindeterminate\ncaught", "Human\nconfident\nflagged"])
+    c.set_ylim(0, 100)
+    c.set_ylabel("Cells flagged by margin rule (%)")
+    c.text(0.03, 0.90, f"base rate: {w.get('human_uncertain', float('nan')) * 100:.0f}% of\n"
+                       "product cells indeterminate",
+           transform=c.transAxes, fontsize=5.3, color="#5A5A5A", va="top")
+    panel(c, "c", "Skewed toward misses")
+
+    fig.tight_layout(w_pad=1.4)
+    save(fig, "Fig7_human_audit")
+
+
 def fig2():
+
     counts, kap, dist, tau = _rd("e01_counts.csv"), _rd("e02_kappa.csv"), _rd("e02_dist.csv"), _rd("e02_tau.csv")
     leak = _rd("e04_leakage.csv")
     if counts is None:
@@ -635,5 +707,5 @@ def fig6():
 
 if __name__ == "__main__":
     print("Rendering EN figures ...")
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7()
     print(f"done -> {FIG}")
