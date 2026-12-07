@@ -254,7 +254,7 @@ Agreement was computed on the 800 unique cells; the 40 repeats contribute only t
 
 ## Data and code availability
 
-The dataset is public under NCBI GEO accession GSE145809. Analysis code, the pre-specified targets, and the per-fold result files that generated every figure are available at [repository URL to be inserted].
+The dataset is public under NCBI GEO accession GSE145809. Analysis code, the pre-specified targets (`protocol/`), the frozen data splits, and the per-fold result files that generated every figure are available at [repository URL to be inserted]. The splits are published as cell-level indices rather than as a processed matrix, so that any reader who downloads the same GEO series can reconstruct the exact training and test sets without transferring 1.8 GB; the cell-level five-fold index that produced the leakage contrast is included alongside, explicitly labelled as a counter-example rather than as a usable evaluation scheme. Supplementary Tables S1–S4 give the per-fold values for every training arm, the 32-gene panel, the full audit item list with both annotators' labels, and the τ grid.
 
 ## Author contributions
 
@@ -320,7 +320,7 @@ The authors declare no competing interests.
 2. Strong baselines: scVI and Harmony at the feature level, co-teaching and GCE at the label level (Section 1 cites them; the Results must answer them).
 3. External cohort (GSE290061, three IP samples) for a single transfer panel without retraining.
 4. Reference verification; repository URL; author list; word count and figure/table callout audit.
-5. Supplementary tables: per-fold values for every arm in `e03d_arms.csv`, the 32-gene panel, and the audit item list. Section 4.8 currently promises them.
+5. ~~Supplementary tables~~ — `supp/` built 2026-12-07 (S1 per-fold arms, S2 marker panel, S3 audit item list, S4 τ grid), each from `supp/make_supplementary.py`; Data & code availability now names them and §4.8's promise is satisfied.
 6. Disclose annotator identity. Methods 4.10 says the two annotators were blinded to labels and model output; it does not say whether either is an author. Decide and state it in the limitations — reviewers of label-audit papers ask this, and an undisclosed author-annotator is the kind of thing that turns a minor weakness into a credibility problem.
 7. Optional but cheap: an audit figure (agreement by vote layer + the abstention 2×2), which would let Section 2.2 be read without the table.
 
