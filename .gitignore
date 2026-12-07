@@ -1,0 +1,26 @@
+# 数据体量大，不进 git
+data/raw/
+data/interim/
+*.h5ad
+*.tar
+*.gz
+
+# 出图产物（图由脚本生成，保留脚本即可）
+figs/*.png
+figs/*.pdf
+figs/*.svg
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 密钥/本地配置
+.env
+
+# 图件：保留投稿版（figs/en 由脚本生成，进仓便于评审对照）
+figs/**/*.tif
+
+# 临时与调试
+_tmp/
+*.log

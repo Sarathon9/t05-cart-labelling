@@ -1,0 +1,7 @@
+{
+  "ece_before_mean": 0.1519749535044233,
+  "ece_after_mean": 0.021568862722889715,
+  "T_mean": 2.1,
+  "meets_target": true,
+  "runtime_sec": 53.7
+}

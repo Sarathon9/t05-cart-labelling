@@ -1,0 +1,12 @@
+{
+  "n_removed_eff": 3159,
+  "enrichment": {
+    "n_removed_eff": 3159,
+    "frac_unstim_in_removed": 0.4226020892687559,
+    "base_rate_unstim_among_all_eff": 0.3996619004014933,
+    "enrichment_ratio": 1.0573989886056623,
+    "one_sided_p": 0.004560843499525049
+  },
+  "leakage_gap": 0.01660000000000006,
+  "runtime_sec": 278.1
+}

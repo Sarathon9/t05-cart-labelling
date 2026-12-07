@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 双人盲评 · 操作手册</title><style>
+:root{--ink:#1d2129;--sub:#5c6470;--line:#e5e7eb;--bg:#f7f7f8;--card:#fff;
+--accent:#0f6e56;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:36px 24px 80px}
+h1{font-size:24px;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:28px}
+h2{font-size:17px;margin:34px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+h3{font-size:14px;margin:18px 0 6px;color:var(--accent)}
+p{margin:9px 0}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;
+font:12.5px/1.5 "Cascadia Code",Consolas,monospace;color:#243b53}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;background:var(--card)}
+th,td{text-align:left;padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+th{background:#f1f3f6;font-weight:600}
+.note{background:#fdf6e3;border-left:3px solid var(--warn);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#5b4a1f;margin:12px 0}
+.bad{background:#fef3f2;border-left:3px solid var(--bad);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#5c1f1a;margin:12px 0}
+.ok{background:#eef7f3;border-left:3px solid var(--accent);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#0b3b2e;margin:12px 0}
+ol,ul{margin:10px 0 10px 22px;padding:0}
+li{margin:6px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:14px 18px;margin:12px 0}
+.step b{color:var(--accent)}
+.t{font-size:12px;color:var(--sub);font-weight:400}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+overflow-x:auto;font:12.5px/1.65 "Cascadia Code",Consolas,monospace;white-space:pre-wrap}
+.files{font-size:13px}
+.files td:first-child{font-family:Consolas,monospace;font-size:12.5px;white-space:nowrap}
+</style></head>
+<body><div class="wrap">
+
+<h1>A3 双人盲评 · 操作手册</h1>
+<div class="sub">T05 · CAR-T 输注产品标签噪声 · 目标：把 C1 从「代理规则」换成「人工实测」</div>
+
+<p>A3 要回答一句话：<b>三源弱标签到底错在哪、错了多少</b>。没有它，C1 全靠
+τ=0.05 的 margin 规则推出来，审稿人一句「你怎么知道被剔的是错标，不是难样本」就够把整条线打掉。</p>
+
+<div class="ok"><b>一句话流程：</b>抽样（已跑完）→ 把两份不同的盲表发给两个人 → 各自按同一张规则卡独立标
+→ 第三人只对分歧裁决 → 脚本算一致性、噪声率、清洗 precision/recall。</div>
+
+<p class="t">本手册讲<b>为什么这么做</b>（原理、规则卡、统计口径）。
+要按步骤一步步操作、看界面和键位、查报错，打开 <code>A3_操作流程.html</code>。</p>
+
+<h2>1. 先确认你已经有什么</h2>
+<table class="files">
+<thead><tr><th>文件</th><th>是什么</th><th>给谁</th></tr></thead>
+<tbody>
+<tr><td>audit/A3_标注表_A.html</td><td>标记者 A 的盲表，双击用浏览器打开，离线可用</td><td>A</td></tr>
+<tr><td>audit/A3_标注表_B.html</td><td>标记者 B 的盲表，样本顺序和编号都独立随机</td><td>B</td></tr>
+<tr><td>audit/a3_key.csv</td><td><b>机密对照表</b>：每个样本的三源标签、融合标签、供体、条件、是否被清洗剔除</td><td class="t">只给分析者，绝不给标记者</td></tr>
+<tr><td>audit/a3_map_A.csv / _B.csv</td><td>顺序号 ↔ 真实样本的映射，脚本回接用</td><td class="t">分析者</td></tr>
+<tr><td>audit/a3_agreement.py</td><td>一致性 + 噪声率 + 清洗效果的统计脚本</td><td class="t">分析者</td></tr>
+</tbody></table>
+
+<p>本次抽样结果：<b>800 个独立细胞 + 40 个重复</b>，按三源一致程度分层
+（3 票 200 / 2 票 420 / 1 票 180）。分层是为了让「分歧细胞」在样本里占足比例，
+否则随机抽 800 个里只有约 15% 是分歧细胞，估出来的噪声率误差很大。</p>
+
+<h2>2. 五步流程与时间预算</h2>
+
+<div class="step"><b>第 0 步 · 冻规则（30 分钟，必须两个人一起过一遍）</b><br>
+把下面第 3 节的判定规则卡打印出来，两个人逐条对一遍，有歧义当场改，<b>改完就冻结</b>。
+冻结的意思：记下日期，之后不许再动。审稿人问「你们是不是看到结果才改标准」，
+你能拿出冻结日期和文件哈希，这一条就过了。</div>
+
+<div class="step"><b>第 1 步 · 开标（2 人 × 约 2 小时）</b><br>
+每人打开自己那份 HTML，<b>各自找一台电脑、各自独立完成</b>。键盘 1/2/3/4 选 Eff / Ex / Mem / 无法判断，
+按 ← 可回退。中途关掉浏览器不会丢，重开会自动跳到没标的位置。
+建议拆成两次做，每次不超过 45 分钟——标到后半程人会走神，走神的那批数据是废的。</div>
+
+<div class="step"><b>第 2 步 · 导出（1 分钟）</b><br>
+标完页面底部点「下载 CSV」，得到 <code>A3_A.csv</code> / <code>A3_B.csv</code>，
+放到 <code>D:\t05\audit\</code> 下。<b>不要用 Excel 打开再保存</b>，B 表的 order 列被改成科学计数法就回接不上了。</div>
+
+<div class="step"><b>第 3 步 · 裁决（约 1 小时）</b><br>
+<pre>D:\anaconda\envs\t05\python.exe audit\a3_adjudicate.py</pre>
+脚本自动挑出两人意见不同的样本，生成 <code>audit\A3_裁决表.html</code>（只含分歧细胞，界面与 A/B 表一致）
+和 <code>audit\a3_disagree_list.csv</code>（带两人各自的选择，只给你自己看）。
+第三人<b>看不到两人各自选了什么，也看不到模型预测</b>——这是故意的，否则他就成了给某一边背书，
+Methods 里也不能写 <i>blinded</i>。判完导出 <code>A3_ADJ.csv</code>（两列：<code>audit_id,label</code>）。</div>
+
+<div class="step"><b>第 4 步 · 计算（1 分钟）</b><br>
+<pre>cd /d/t05
+D:\anaconda\envs\t05\python.exe audit\a3_agreement.py --a audit\A3_A.csv --b audit\A3_B.csv
+# 裁决完再跑一次，加 --adj：
+D:\anaconda\envs\t05\python.exe audit\a3_agreement.py --a audit\A3_A.csv --b audit\A3_B.csv --adj audit\A3_ADJ.csv</pre>
+输出 <code>audit/a3_results.csv</code> 和 <code>a3_results.md</code>，后者可直接贴进补充材料。</div>
+
+<h2>3. 判定规则卡（开标前冻结，两人完全一致）</h2>
+
+<p>每个细胞页面上有 18 个 marker 的 z 值（在本次 840 个样本内标准化）和三个质控数。
+<b>不要看供体、不要看刺激条件——页面上本来也没有，这是故意的。</b></p>
+
+<h3>3.1 三步判读</h3>
+<ol>
+<li><b>算三组得分。</b>Effector 组（GZMB/PRF1/IFNG/GNLY/NKG7/CCL5）、Exhaustion 组
+（PDCD1/LAG3/HAVCR2/TOX/TIGIT/ENTPD1）、Memory 组（IL7R/TCF7/CCR7/SELL/LTB/CD27），
+各取<b>组内最高的 2 个 z 值的平均</b>，得到三个分数。</li>
+<li><b>取最高那组。</b>哪个组分数最高，就判哪一类。</li>
+<li><b>看分不分得开。</b>最高分 − 次高分 <b>&lt; 0.2</b> 时，判 <b>Uncertain</b>——证据不够分明，
+不要硬猜。</li>
+</ol>
+
+<table>
+<thead><tr><th>情况</th><th>怎么判</th></tr></thead>
+<tbody>
+<tr><td>最高组领先次高组 ≥ 0.2</td><td>判最高组对应的类</td></tr>
+<tr><td>领先 &lt; 0.2</td><td>Uncertain</td></tr>
+<tr><td>检出基因 &lt; 500</td><td>Uncertain（测得太浅，看不出来）</td></tr>
+<tr><td>线粒体 &gt; 10%</td><td>Uncertain（濒死细胞，表达谱失真）</td></tr>
+<tr><td>Eff 与 Ex 分不开（差距 &lt; 0.2 但都远高于 Mem）</td><td>判 <b>Ex</b>。理由：耗竭程序通常保留效应分子，
+「又耗竭又有效应分子」应算 Ex</td></tr>
+</tbody></table>
+
+<div class="ok"><b>为什么不用「某个基因 z&gt;1 就算阳性」这种硬阈值：</b>
+我拿这 840 个细胞实测过——按「≥2 个 marker 的 z&gt;1」判，<b>52% 的细胞三类都不满足</b>，
+全被判成 Uncertain，整个盲评就废了。原因是单细胞数据太稀疏，一个细胞很难同时有两个基因
+超过 +1 个标准差。换成上面的「组内 top-2 平均 + 领先 0.2」之后，机械执行下的 Uncertain 比例是
+<b>15.4%</b>，正好落在可用区间（10–25%）。这就是规则卡在冻结前必须用数据试跑一遍的理由。</div>
+
+<p><b>必须做的敏感性检查：</b>把领先阈值从 0.2 改成 0.3 重算一次 κ 和噪声率。
+如果结论明显变化，说明结果对规则敏感，论文里两个版本都要报。</p>
+
+<div class="bad"><b>A3 的天花板（要在 Discussion 里自己说）：</b>这是一次 <b>marker 判读</b>审计，
+人看的是表达谱，天然更接近 W2（marker 规则）而不是 W3（TF 活性）。所以它能回答
+「融合标签是否站得住脚」「清洗有没有剔对」，<b>但不能回答「生物学真值是什么」</b>——
+后者需要流式分选或功能实验。别在论文里把 A3 写成 ground truth，写成
+"human marker-based adjudication" 更准确，也更难被攻击。</div>
+
+<h2>4. 统计口径：为什么必须报三个系数</h2>
+
+<p>本数据的类别分布是 Mem 47.6% / Eff 33.1% / Ex 19.3%。<b>严重不平衡会让 Cohen's κ 系统性偏低</b>：
+κ 要扣掉「偶然一致」的期望，而一个占一半的类别让偶然一致很容易发生，扣得太狠。</p>
+
+<table>
+<thead><tr><th>系数</th><th>看什么</th><th>为什么需要它</th></tr></thead>
+<tbody>
+<tr><td><b>Cohen's κ</b></td><td>主报告值，配 bootstrap 置信区间</td><td>领域通用，审稿人认这个</td></tr>
+<tr><td><b>PABAK</b> = 2p<sub>o</sub>−1</td><td>不受类别不平衡影响的一致性</td><td>κ 被压低时用它反驳「其实一致得很好」</td></tr>
+<tr><td><b>Gwet's AC1</b></td><td>不平衡下的稳健值</td><td>κ 悖论的标准解药，方法学审稿人会问</td></tr>
+<tr><td><b>剔除 Uncertain 的 κ</b></td><td>只算敢下判断的细胞</td><td>区分「判不准」和「标准不同」——两者对论文含义完全不同</td></tr>
+<tr><td><b>重测 κ</b>（40 个重复）</td><td>同一个人两次标同一细胞</td><td>低于总体 κ 说明规则卡本身不稳，先改卡再谈数据</td></tr>
+</tbody></table>
+
+<p>参照标准（Landis &amp; Koch）：&lt;0 差，0–0.2 微，0.2–0.4 一般，0.4–0.6 中等，0.6–0.8 好，0.8–1 极好。
+细胞类型注释类任务，<b>0.6 以上就算合格</b>，不必强求 0.8。</p>
+
+<div class="bad"><b>最容易犯的错：</b>来不及裁决，就直接拿「两人一致的那些细胞」当真值去算噪声率。
+这个子集是<b>系统性偏乐观</b>的——越难判的细胞越容易分歧，被排除掉了，
+剩下的都是好判的，算出来的噪声率会低得离谱（我模拟测试时就出现过 0.030 这种假值）。
+所以必须裁决，不能省。</div>
+
+<h2>5. 结果能换来什么（对应论文哪一节）</h2>
+
+<table>
+<thead><tr><th>产出</th><th>怎么用</th><th>放哪</th></tr></thead>
+<tbody>
+<tr><td><b>加权真实噪声率</b></td><td>用层权重 N<sub>h</sub>/n<sub>h</sub> 反推总体。现在的 A1 估计值 0.281 有了对照，
+可以写「估计器给出的 0.281 与人工审计的 X 相差 Y」</td><td>Results §4.2、Fig 2</td></tr>
+<tr><td><b>三源各自准确率</b></td><td>直接回答「κ=0.12 到底是噪声还是抽象层差异」——如果 W3 与人判只有 0.49，
+说明它确实不可靠；如果接近 W1/W2，说明它是另一把尺子</td><td>Results §4.1、Discussion</td></tr>
+<tr><td><b>清洗 precision / recall</b></td><td>C1 从「方向对、幅度小」升级成「剔掉的细胞里 X% 确实是错标」，
+这是把 C1 从降级边缘拉回来的唯一硬证据</td><td>Results §4.2、Table 2 脚注</td></tr>
+<tr><td><b>规则卡 + 冻结日期</b></td><td>预注册证据，回应「是不是看到结果才定标准」</td><td>Methods、补充材料</td></tr>
+</tbody></table>
+
+<h2>6. 七个坑</h2>
+<ol>
+<li><b>两人串通。</b>已经用独立随机编号和不同顺序防住了，但别在同一台电脑上先后做——A 标完 B 看到进度会受影响。</li>
+<li><b>疲劳。</b>840 个细胞连续标 2 小时，后 300 个的质量会明显下降。拆两次，中间隔一天。</li>
+<li><b>Uncertain 滥用。</b>如果 Uncertain 超过 25%，不是数据太差，是规则卡写得不清楚，回去改卡重标。</li>
+<li><b>裁决人被污染。</b>裁决时给第三人看模型预测，等于让他确认模型的答案，κ 会虚高。</li>
+<li><b>只报 κ。</b>不平衡数据只报 κ 会被方法学审稿人抓，三个系数一起报。</li>
+<li><b>事后改规则。</b>改了就失去预注册性质，必须在 Methods 里说明改动和原因。</li>
+<li><b>Excel 中转。</b>B 表的 order 列会被改成科学计数法，回接失败。<b>只认标注器导出的 CSV 原件。</b></li>
+</ol>
+
+<h2>7. Methods 可直接用的段落</h2>
+
+<pre>To estimate the true label error rate independently of any model, we audited 840 cells
+(800 unique cells plus 40 randomly repeated cells for intra-rater reliability),
+sampled with stratification on the number of agreeing label sources (three, two or one
+votes; 200 / 420 / 180 cells). Two annotators, blinded to donor identity, stimulation
+condition, model output and all three weak labels, assigned each cell to effector (Eff),
+exhausted (Ex), memory (Mem) or Uncertain using a pre-registered marker rule frozen on
+[日期]. For each lineage the score was the mean of the two highest z-scored panel genes
+(six genes per lineage); the highest-scoring lineage was assigned when it led the
+runner-up by at least 0.2, with effector/exhaustion ties broken towards Ex; cells with
+fewer than 500 detected genes or more than 10% mitochondrial reads were called Uncertain.
+The rule was piloted on the sampled cells before freezing and yielded 15.4% Uncertain
+under mechanical application. Agreement was quantified with
+Cohen's κ (95% CI from 2,000 bootstrap resamples over cells), PABAK and Gwet's AC1,
+because class marginals are strongly imbalanced (Memory 47.6%) and κ alone is deflated
+under imbalance. Disagreements were resolved by a third annotator blinded to model
+predictions. Post-stratification weights (N_h / n_h) were used to project the audit error
+rate onto the full 56,450-cell population. Audit labels were then used to compute the
+precision and recall of the confidence-based cleaning step.</pre>
+
+<p class="t">把 [日期] 换成规则卡冻结那天。这段话里每个括号都是在提前回答一个审稿人问题，
+不要删——尤其是 bootstrap、PABAK/AC1、blinded to model output 这三处。</p>
+
+<h2>8. 你还需要自己做的两件事</h2>
+<ul>
+<li><b>找第二个人。</b>同组同学、师兄师姐都行，不要求是 CAR-T 专家，但必须读懂规则卡。
+两个人必须独立完成，不能一人标一半。</li>
+<li><b>定裁决人。</b>第三人（或你本人）只处理分歧样本，且不看模型预测。</li>
+</ul>
+
+<div class="note">这一步是整套实验里<b>唯一不能靠算力解决</b>的环节，也是 C1 最大的攻击面。
+它不改变任何已有数字，但决定了那些数字能不能被相信。</div>
+
+</div></body></html>

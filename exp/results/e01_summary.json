@@ -1,0 +1,24 @@
+{
+  "n_cells_raw": 57612,
+  "n_cells_qc": 56450,
+  "n_genes": 20292,
+  "qc_stats": {
+    "n_cells_raw": 57612,
+    "n_genes_raw": 32739,
+    "n_cells_after_gene_mito": 56706,
+    "n_genes_after_filter": 20292,
+    "n_doublet": 256,
+    "n_cells_after_doublet": 56450
+  },
+  "cells_by_condition": {
+    "leukapheresis": 17026,
+    "stimulated": 21151,
+    "unstimulated": 18273
+  },
+  "cells_by_cell_type": {
+    "CART": 39424,
+    "PBMC": 17026
+  },
+  "paper_total_cells": 57676,
+  "runtime_sec": 132.5
+}

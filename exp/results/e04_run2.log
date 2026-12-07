@@ -1,0 +1,22 @@
+================================================================
+E04 抗原刺激锚（A2）
+================================================================
+估计标签质量问题细胞（供体 2 折 CV + cleanlab）…
+  估计噪声率 0.157，剔除 0.200
+
+A2 锚：ΔEff（刺激 − 未刺激）
+donor version  frac_Eff_unstim  frac_Eff_stim  delta_Eff  delta_Ex  n_unstim  n_stim
+   D1     raw           0.1949         0.3341     0.1392    0.0631      5624    7163
+   D1 cleaned           0.1657         0.3339     0.1681    0.0631      4773    5676
+   D2     raw           0.3971         0.4677     0.0706    0.0654      5832    7254
+   D2 cleaned           0.4078         0.5054     0.0976    0.0626      4723    5748
+   D3     raw           0.3318         0.4064     0.0746    0.0391      6817    6734
+   D3 cleaned           0.3213         0.3900     0.0688    0.0506      5435    5184
+Traceback (most recent call last):
+  File "D:\t05\exp\e04_anchor.py", line 106, in <module>
+    p_val = sum(comb(n, i) * base_rate ** i * (1 - base_rate) ** (n - i)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\t05\exp\e04_anchor.py", line 106, in <genexpr>
+    p_val = sum(comb(n, i) * base_rate ** i * (1 - base_rate) ** (n - i)
+                ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+OverflowError: int too large to convert to float

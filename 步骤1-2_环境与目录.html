@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>步骤 1–2 已完成 · T05 环境与目录</title>
+<style>
+  :root{
+    --bg:#f7f7f8; --card:#ffffff; --ink:#1d2129; --sub:#5c6470;
+    --line:#e5e7eb; --accent:#2f6feb; --ok:#0f7b4f; --warn:#b45309; --bad:#b42318;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 24px 72px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:26px}
+  h2{font-size:18px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  h3{font-size:15px;margin:22px 0 8px}
+  p{margin:10px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;
+    font:13px/1.5 "Cascadia Code",Consolas,monospace;color:#243b53}
+  pre{background:#1f2430;color:#e6e9ef;padding:14px 16px;border-radius:8px;
+    overflow-x:auto;font:13px/1.7 "Cascadia Code",Consolas,monospace;margin:10px 0}
+  pre .c{color:#8b95a5}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:var(--card)}
+  th,td{text-align:left;padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+  th{background:#f1f3f6;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .ok{color:var(--ok);font-weight:600}
+  .warn{color:var(--warn);font-weight:600}
+  .bad{color:var(--bad);font-weight:600}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;
+    background:#e8f0fe;color:#1a56c4;margin-right:6px;font-weight:600}
+  .tag.g{background:#e6f4ec;color:var(--ok)}
+  .tag.y{background:#fdf1e0;color:var(--warn)}
+  ul,ol{margin:10px 0 10px 22px;padding:0}
+  li{margin:5px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .kpi{font-size:22px;font-weight:700;letter-spacing:-.5px}
+  .small{font-size:13px;color:var(--sub)}
+  .divider{height:1px;background:var(--line);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>步骤 1–2 已完成</h1>
+  <div class="meta">Python 环境与项目目录 · 已按你的要求全部放在 D 盘 · 2026-11-16 20:52</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="small">conda 环境</div>
+      <div class="kpi">t05</div>
+      <div class="small">D:\anaconda\envs\t05 · Python 3.11.18</div>
+    </div>
+    <div class="card">
+      <div class="small">包安装结果</div>
+      <div class="kpi">15 / 15</div>
+      <div class="small">自检全部通过，计算链路已实测</div>
+    </div>
+    <div class="card">
+      <div class="small">项目目录</div>
+      <div class="kpi">D:\t05</div>
+      <div class="small">7 个子目录 + VS Code 配置已就位</div>
+    </div>
+    <div class="card">
+      <div class="small">D 盘剩余空间</div>
+      <div class="kpi">118 GB</div>
+      <div class="small">够放 GSE145809 等多个数据集</div>
+    </div>
+  </div>
+
+  <h2>一、环境里装了什么</h2>
+
+  <table>
+    <thead><tr><th style="width:130px">类别</th><th>包与版本</th><th style="width:150px">用来干什么</th></tr></thead>
+    <tbody>
+      <tr><td>单细胞核心</td>
+        <td><code>scanpy 1.11.5</code> <code>anndata 0.12.19</code> <code>numpy 2.4.6</code> <code>pandas 2.3.3</code> <code>scipy 1.17.1</code></td>
+        <td>读数据、QC、降维、聚类</td></tr>
+      <tr><td>噪声与统计</td>
+        <td><code>cleanlab 2.9.0</code> <code>pydeseq2 0.5.4</code> <code>scikit-learn 1.9.1</code></td>
+        <td>置信学习估标签分歧、差异表达、分类基线</td></tr>
+      <tr><td>通路/TF 活性</td>
+        <td><code>decoupler 2.2.0</code></td>
+        <td>第三套弱标签来源（ULM + CollecTRI）</td></tr>
+      <tr><td>贝叶斯</td>
+        <td><code>numpyro 0.22.0</code> <code>jax 0.10.2</code></td>
+        <td>层次贝叶斯 + 变分推断（创新点 3）</td></tr>
+      <tr><td>深度学习</td>
+        <td><code>torch 2.15.0+cpu</code></td>
+        <td>对抗去混杂、噪声鲁棒损失（创新点 2）</td></tr>
+      <tr><td>出图</td>
+        <td><code>matplotlib 3.11.2</code> <code>seaborn 0.13.2</code> <code>scikit-image 0.26.0</code></td>
+        <td>图 1–4；skimage 是 doublet 自动阈值依赖</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small">完整版本清单已锁定在 <code>D:\t05\requirements-lock.txt</code>（82 行），半年后想复现，照着装就行。</p>
+
+  <h2>二、目录结构</h2>
+
+  <pre>D:\t05\
+├── data\
+│   ├── raw\        <span class="c">原始下载，只读，永不修改</span>
+│   ├── interim\    <span class="c">QC 后的 h5ad，可随时删了重建</span>
+│   └── splits\     <span class="c">划分索引，要进 git（复现的命门）</span>
+├── src\            <span class="c">可复用函数</span>
+├── exp\            <span class="c">E1–E12，一个实验一个脚本</span>
+├── figs\           <span class="c">出图脚本与输出</span>
+├── protocol\       <span class="c">标签协议、决策记录</span>
+├── .vscode\        <span class="c">已配好解释器与终端</span>
+├── check_env.py    <span class="c">环境自检</span>
+├── smoke_test.py   <span class="c">计算链路实测</span>
+├── requirements-lock.txt
+├── .gitignore      <span class="c">已排除 data\raw、*.h5ad</span>
+└── README.md</pre>
+
+  <p><strong>为什么 <code>data\splits</code> 要单独进 git：</strong>你的结论全靠「按供体划分」这个设定。划分索引丢了，或者换个人重跑出了不同的折号，所有数字都对不上，等于实验白做。所以这个目录不放数据，只放 <code>donor → fold</code> 的对应表。</p>
+
+  <h2>三、现在怎么用（VS Code，四步）</h2>
+
+  <ol>
+    <li>VS Code → <strong>文件 → 打开文件夹</strong> → 选 <code>D:\t05</code>（不是原来的 C 盘目录）。<br>
+      打开后解释器会自动指向 <code>D:\anaconda\envs\t05\python.exe</code>，不用手动选。</li>
+    <li>按 <kbd>Ctrl</kbd>+<kbd>`</kbd> 开终端。看到 <code>(t05)</code> 就对了；如果显示 <code>(base)</code>，敲 <code>conda activate t05</code>。</li>
+    <li>跑自检：<code>python check_env.py</code> → 应输出 <strong>15 / 15</strong>。</li>
+    <li>跑实测：<code>python smoke_test.py</code> → 应输出 <strong>计算链路全部通过</strong>。</li>
+  </ol>
+
+  <p class="small">第 3、4 步我已在命令行里实际跑过，输出正常。你在 VS Code 里再跑一遍，是为了确认「你点的那条路径」和「我跑的这条路径」是同一个 Python——这一步别省。</p>
+
+  <h2>四、这次踩到的四个坑（都已解决，但你以后会遇到）</h2>
+
+  <div class="card">
+    <p><span class="tag y">坑 1</span><strong>scrublet 装不上。</strong>它依赖 <code>annoy</code>，而 annoy 在 Windows 没有预编译包，pip 会退回源码编译，然后因为 VS 2022 缺 Windows SDK 头文件报 <code>stdio.h 找不到</code>。</p>
+    <p><strong>解法：不装 scrublet。</strong>scanpy 自带等价实现 <code>sc.pp.scrublet</code>，算法一样（都是 Scrublet 那套模拟双细胞），少一个编译依赖。自检脚本里已把这项改成检测内置版本。</p>
+  </div>
+
+  <div class="card">
+    <p><span class="tag y">坑 2</span><strong>doublet 检测必须放在 scale 之前。</strong>我第一次测的时候把已经 z-score 过的数据喂给 scrublet，它内部要算基因均值分箱，负值取对数变成 NaN，直接报 <code>Bin edges must be unique</code>。</p>
+    <p>正确顺序：<code>filter → normalize → log1p → scrublet → HVG → scale → PCA</code>。这个顺序在正式流程里写死，别凭记忆排。</p>
+  </div>
+
+  <div class="card">
+    <p><span class="tag y">坑 3</span><strong>decoupler 2.x 接口变了，旧代码会直接报错。</strong>手册里写的 <code>dc.run_ulm()</code> 在 2.2.0 里已经删掉，现在是：</p>
+    <pre><span class="c"># 旧版（1.x，手册里的写法）—— 现在会 AttributeError</span>
+acts = dc.run_ulm(adata, net)["ulm"]      <span class="c"># ✗</span>
+
+<span class="c"># 新版（2.x）—— 原地写入，没有返回值</span>
+net = dc.op.collectri(organism="human")   <span class="c"># 42990 条边 / 1185 个 TF，已实测可下载</span>
+dc.mt.ulm(adata, net)
+acts = adata.obsm["score_ulm"]            <span class="c"># ✓ DataFrame，行=细胞，列=TF</span></pre>
+    <p class="small">配套还有 <code>adata.obsm["padj_ulm"]</code>（显著性），做「规则分歧」判断时比只用 score 更稳。多方法一起跑用 <code>dc.mt.decouple(adata, net, methods=["ulm","zscore"])</code>。</p>
+  </div>
+
+  <div class="card">
+    <p><span class="tag y">坑 4</span><strong>torch 官方源在国内基本下不动。</strong>从 <code>download.pytorch.org</code> 拉了 14 分钟零进度，换成清华源 2 分钟装完。</p>
+    <p class="small">而且 PyPI 上 Windows 的 torch 本身就是 CPU 版（装出来是 <code>2.15.0+cpu</code>），和官方 CPU 源拿到的是同一个东西。以后装 torch 直接用清华源，不用记那个长命令。</p>
+  </div>
+
+  <h2>五、下一步</h2>
+
+  <p>环境和目录都好了，接下来是第 3 步：<strong>下载 GSE145809 并对细胞数账</strong>。这一步要确认的是 <code>57,676 / 37,898 / 8,534</code> 这几个数字能不能对上，对不上就说明版本或筛选条件不一致，得先解决再往下走。</p>
+
+  <p class="small">另外提醒一句第 8 步那个分叉：CAR⁺ 细胞名单很可能在公开矩阵里拿不到（原文用的是自建 3′LTR 探针流程）。下载完先花十分钟看一眼 <code>var</code> 里有没有 CAR 相关基因、<code>obs</code> 里有没有作者标的细胞类型，这个结果决定后面三条路走哪条——比等到建模时才发现要省两周。</p>
+
+</div>
+</body>
+</html>

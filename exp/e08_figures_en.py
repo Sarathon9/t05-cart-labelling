@@ -1,0 +1,502 @@
+# -*- coding: utf-8 -*-
+"""E08-EN 出图：Fig 2–Fig 6 的英文投稿版
+
+与 e08_figures.py 并存，互不覆盖：
+  - e08_figures.py    -> figs/*.png          中文版，用于内部报告
+  - e08_figures_en.py -> figs/en/*.pdf/.png/.tif  英文版，用于投稿
+
+投稿版与中文版的差别（都是为了过编辑部那关）：
+  1. 轴标签/图例/标题全英文，Arial，全文嵌入 TrueType 字体（pdf.fonttype=42）
+  2. 去掉图内 suptitle（期刊要求图题写进 caption），改用粗体分面字母 a/b/c
+  3. κ 与网格热图由 RdYlGn 改 viridis（红绿是色盲最不友好的组合）
+  4. 双栏 180 mm 宽、单栏 116 mm 宽；线宽 0.6 pt；最小字号 6.5 pt
+  5. 同时输出 PDF（矢量，首选）+ PNG 300 dpi（预览）+ TIFF 300 dpi（部分期刊只收 TIFF）
+
+数据来源与中文版完全一致，只换排版，不改任何数字。
+"""
+
+import json
+import os
+
+import numpy as np
+import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import Normalize
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+RES = os.path.join(ROOT, "exp", "results")
+FIG = os.path.join(ROOT, "figs", "en")
+os.makedirs(FIG, exist_ok=True)
+
+MM = 1 / 25.4
+W2 = 180 * MM   # 双栏
+W1 = 116 * MM   # 单栏
+
+plt.rcParams.update({
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "DejaVu Sans"],
+    "font.size": 7,
+    "axes.labelsize": 7,
+    "axes.titlesize": 7.5,
+    "xtick.labelsize": 6.5,
+    "ytick.labelsize": 6.5,
+    "legend.fontsize": 6.5,
+    "axes.linewidth": 0.6,
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+    "axes.unicode_minus": False,
+    "figure.dpi": 150, "savefig.dpi": 300,
+    "pdf.fonttype": 42, "ps.fonttype": 42,
+    "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+})
+
+# Okabe–Ito 色盲友好调色板
+GRP = {"leukapheresis": ("#8C8C8C", "Leukapheresis"),
+       "unstimulated": ("#56B4E9", "Unstimulated"),
+       "stimulated": ("#E69F00", "Stimulated")}
+CLEAN, HARD, WARN, INK = "#009E73", "#B0B7C3", "#E69F00", "#222222"
+CLS = {"Eff": "#D55E00", "Ex": "#CC79A7", "Mem": "#0072B2"}
+CMAP = "viridis"
+
+
+def _rd(name):
+    """读结果；有 _v2（修正后的清洗臂）时优先用 _v2。与中文版同一套规则。"""
+    p2 = os.path.join(RES, name.replace(".csv", "_v2.csv"))
+    p = os.path.join(RES, name)
+    use = p2 if os.path.exists(p2) else p
+    if not os.path.exists(use):
+        print(f"  [skip] missing {name}")
+        return None
+    return pd.read_csv(use)
+
+
+def _js(name):
+    p = os.path.join(RES, name)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def panel(ax, letter, title):
+    """期刊式分面：粗体字母 + 正常字重小标题，不使用 figure-level title。"""
+    ax.annotate(letter, xy=(0, 1), xycoords="axes fraction", xytext=(0, 3),
+                textcoords="offset points", fontsize=8, fontweight="bold",
+                va="bottom", ha="left", color=INK, annotation_clip=False)
+    ax.annotate(title, xy=(0, 1), xycoords="axes fraction", xytext=(9.5, 3),
+                textcoords="offset points", fontsize=7.5, va="bottom",
+                ha="left", color=INK, annotation_clip=False)
+
+
+def _tcolor(v, vmin, vmax):
+    """按背景亮度自动选黑/白字，保证热图数字始终可读。"""
+    r, g, b, _ = plt.get_cmap(CMAP)(Normalize(vmin, vmax)(v))
+    return "white" if (0.299 * r + 0.587 * g + 0.114 * b) < 0.55 else "#1a1a1a"
+
+
+def save(fig, name):
+    for ext, kw in (("pdf", {}), ("png", {"dpi": 300}),
+                    ("tif", {"dpi": 300, "pil_kwargs": {"compression": "tiff_lzw"}})):
+        fig.savefig(os.path.join(FIG, f"{name}.{ext}"), **kw)
+    plt.close(fig)
+    print(f"  {name}: pdf + png300 + tif300")
+
+
+def fig2():
+    counts, kap, dist, tau = _rd("e01_counts.csv"), _rd("e02_kappa.csv"), _rd("e02_dist.csv"), _rd("e02_tau.csv")
+    leak = _rd("e04_leakage.csv")
+    if counts is None:
+        return
+    lab = np.load(os.path.join(ROOT, "data", "interim", "labels.npz"), allow_pickle=True)
+    fig, ax = plt.subplots(2, 3, figsize=(W2, 4.45))
+
+    a = ax[0, 0]
+    piv = counts.pivot_table(index="donor", columns="condition", values="n_cells_qc")
+    bottom = np.zeros(len(piv))
+    for key, (col, lab_) in GRP.items():
+        if key in piv.columns:
+            a.bar(piv.index, piv[key].values, bottom=bottom, label=lab_, color=col,
+                  edgecolor="white", linewidth=0.4)
+            bottom += piv[key].values
+    a.set_ylabel("Cells (post-QC)")
+    a.set_ylim(0, 23000)
+    a.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.85,
+             loc="upper right", handlelength=1.0, borderpad=0.3, labelspacing=0.25)
+    panel(a, "a", "Cells per sample")
+
+    b = ax[0, 1]
+    if kap is not None:
+        g = kap[(kap["level"] == "global")].set_index("pair")["kappa"]
+        pairs = [("W1-W2", 0, 1), ("W1-W3", 0, 2), ("W2-W3", 1, 2)]
+        M = np.eye(3)
+        for p_, i, j in pairs:
+            M[i, j] = M[j, i] = float(g.get(p_, np.nan))
+        im = b.imshow(M, vmin=0, vmax=1, cmap=CMAP)
+        ticks = ["W1\n(sig)", "W2\n(marker)", "W3\n(regulon)"]
+        b.set_xticks(range(3), ticks, fontsize=5.8, linespacing=1.1)
+        b.set_yticks(range(3), ticks, fontsize=5.8, linespacing=1.1)
+        for i in range(3):
+            for j in range(3):
+                b.text(j, i, f"{M[i, j]:.2f}", ha="center", va="center", fontsize=7,
+                       color=_tcolor(M[i, j], 0, 1))
+        cb = plt.colorbar(im, ax=b, fraction=0.046, pad=0.03)
+        cb.set_label("Cohen's κ", fontsize=6.5)
+        cb.ax.tick_params(labelsize=6, width=0.6, length=2)
+        cb.outline.set_linewidth(0.4)
+    panel(b, "b", "Pairwise agreement")
+
+    c = ax[0, 2]
+    if dist is not None:
+        prod = dist[dist["condition"] != "leukapheresis"].reset_index(drop=True)
+        x = np.arange(len(prod))
+        c.bar(x, prod["uncertain_frac"], color=WARN, width=0.7, edgecolor="white", linewidth=0.4)
+        short = {"unstimulated": "US", "stimulated": "ST"}
+        c.set_xticks(x, [f"{r.donor}\n{short.get(r.condition, r.condition[:2])}"
+                         for r in prod.itertuples()], fontsize=6)
+        c.set_ylabel("Uncertain fraction")
+        c.set_ylim(0, 0.21)
+    panel(c, "c", "Uncertain cells")
+
+    d = ax[1, 0]
+    d.hist(lab["margin"], bins=60, color="#34495E", alpha=0.9)
+    t = float(lab["tau"][0])
+    d.axvline(t, color=CLS["Eff"], ls="--", lw=0.9, label=f"τ = {t}")
+    d.set_xlabel("Margin (p1 − p2)")
+    d.set_ylabel("Cells")
+    d.legend(frameon=False, handlelength=1.2)
+    panel(d, "d", "Margin distribution")
+
+    e = ax[1, 1]
+    if tau is not None:
+        e.plot(tau["tau"], tau["uncertain_frac"], "o-", color="#2C3E50", ms=2.6, lw=0.9)
+        e.axhspan(0.15, 0.25, color=CLEAN, alpha=0.12, lw=0, label="Pre-specified range")
+        e.axvline(0.05, color=CLS["Eff"], ls="--", lw=0.8)
+        e.set_xlim(0.015, 0.625)
+        e.set_xlabel("τ")
+        e.set_ylabel("Uncertain fraction")
+        e.legend(frameon=False, loc="lower right", handlelength=1.2)
+    panel(e, "e", "Choice of τ")
+
+    f = ax[1, 2]
+    if leak is not None:
+        sc = leak.groupby("scheme")["f1"].agg(["mean", "min", "max"])
+        names = ["cell_random_5fold", "donor_leave_one_out"]
+        vals = [sc.loc[n, "mean"] for n in names]
+        f.bar([0, 1], vals, color=[HARD, CLEAN], width=0.6, edgecolor="white", linewidth=0.4)
+        rng = np.random.default_rng(0)
+        for i, n in enumerate(names):
+            v = leak.loc[leak["scheme"] == n, "f1"].values
+            f.scatter(i + rng.uniform(-0.11, 0.11, len(v)), v, s=7, color=INK,
+                      zorder=3, linewidths=0, alpha=0.75)
+        for i, v in enumerate(vals):
+            f.text(i, v + 0.045, f"{v:.3f}", ha="center", fontsize=6.5, zorder=4)
+        f.set_ylim(0, 1.05)
+        f.set_xticks([0, 1], ["Cell-level\n5-fold", "Donor\nleave-one-out"], fontsize=6.5)
+        f.set_ylabel("Macro-F1")
+        f.annotate("Δ = 1.6 pp", xy=(0.5, 0.90), ha="center", fontsize=6.5, color=CLS["Eff"])
+    panel(f, "f", "Cost of leakage")
+
+    fig.tight_layout(w_pad=1.4, h_pad=1.6)
+    save(fig, "Fig2_data_profile")
+
+
+def fig3():
+    """Fig 3（5 分面）：a–c 噪声可估与清洗对照；d–e 方向验证（原 Fig3b 已并入）。
+    上排三格讲「估得准、洗得动、增益从哪来」，下排两格讲「洗掉的不是真信号」。
+    b/c 用 e03d_arms.csv（同一 backbone 的 2×2 因子实验）：旧版读 e03_f1.csv，
+    而该文件里的 cleaned 臂是被 cleanlab 逆噪声后验带偏的旧实现，与正文数字不符。"""
+    f1, anc, enr = _rd("e03d_arms.csv"), _rd("e04_anchor.csv"), _rd("e04_enrichment.csv")
+    if f1 is None:
+        return
+    cb, cj = _rd("e03_calib_table.csv"), _js("e03_calib.json")
+
+    fig = plt.figure(figsize=(W2, 4.05))
+    axs = fig.subplot_mosaic(
+        [["a", "b", "c"], ["d", "d", "e"]],
+        gridspec_kw={"height_ratios": [1, 0.92]},
+    )
+
+    a = axs["a"]
+    if cb is not None:
+        a.errorbar(cb["rate"], cb["increment"], yerr=cb["est_sd"].fillna(0), fmt="o",
+                   color="#2C3E50", ms=3.4, capsize=2, lw=0.8, elinewidth=0.7, label="Estimate")
+        a.plot([0, 0.35], [0, 0.35], "--", color=HARD, lw=0.9, label="Identity")
+        a.set_xlabel("Injected noise rate")
+        a.set_ylabel("Estimated increment")
+        if cj:
+            a.text(0.04, 0.90, f"MAE = {cj['mae_increment']:.3f}\nslope = {cj['slope']:.2f}",
+                   transform=a.transAxes, fontsize=6.5, va="top")
+        a.legend(frameon=False, loc="lower right", handlelength=1.2)
+    panel(a, "a", "Noise estimation")
+
+    b = axs["b"]
+    piv = f1.pivot_table(index="rate", columns="arm", values="f1", aggfunc="mean")
+    style = {"hard": ("o-", HARD, "Hard labels"),
+             "conf_soft": ("D-", CLEAN, "Prune + soften"),
+             "vote_soft": ("v--", "#0072B2", "Annotation-rule prune + soften")}
+    for m in piv.columns:
+        if m not in style:
+            continue
+        st, col, lab_ = style[m]
+        b.plot(piv.index, piv[m], st, color=col, ms=2.8, lw=1.0, label=lab_)
+    b.set_xlabel("Injected noise rate")
+    b.set_ylabel("Cross-donor macro-F1")
+    b.set_ylim(0.57, 0.645)
+    b.legend(frameon=False, loc="lower left", handlelength=1.4, fontsize=5.8)
+    panel(b, "b", "Performance vs noise")
+
+    c = axs["c"]
+    if "conf_soft" in piv and "hard" in piv:
+        c.axhline(0, ls=":", color="k", lw=0.6)
+        for m, col, mk in [("conf_soft", CLEAN, "D"), ("vote_soft", "#0072B2", "v")]:
+            if m not in piv:
+                continue
+            dlt = piv[m] - piv["hard"]
+            c.plot(piv.index, dlt, mk + "-", color=col, ms=3.0, lw=1.0,
+                   label={"conf_soft": "Prune + soften",
+                          "vote_soft": "Annotation-rule prune + soften"}[m])
+        # 两条曲线数值几乎重合，只标一条，避免文字叠字
+        dlt = piv["conf_soft"] - piv["hard"]
+        for x_, y_ in zip(piv.index, dlt):
+            c.annotate(f"{y_:+.3f}", (x_, y_), textcoords="offset points",
+                       xytext=(0, 5), ha="center", fontsize=6.0)
+        c.set_xlabel("Injected noise rate")
+        c.set_ylabel("Δ macro-F1")
+        c.set_ylim(-0.007, 0.028)
+        c.set_xlim(-0.03, 0.33)
+        c.legend(frameon=False, loc="lower center", handlelength=1.2, fontsize=5.8)
+    panel(c, "c", "Gain saturates")
+
+    d = axs["d"]
+    if anc is not None:
+        raw = anc[anc["version"] == "raw"].set_index("donor")
+        cln = anc[anc["version"] == "cleaned"].set_index("donor")
+        x = np.arange(len(raw))
+        d.bar(x - 0.19, raw["delta_Eff"], 0.38, label="Raw labels", color=HARD,
+              edgecolor="white", linewidth=0.4)
+        d.bar(x + 0.19, cln["delta_Eff"], 0.38, label="After cleaning", color=CLEAN,
+              edgecolor="white", linewidth=0.4)
+        for i, (v0, v1) in enumerate(zip(raw["delta_Eff"], cln["delta_Eff"])):
+            d.annotate(f"{v1 - v0:+.3f}", (i, max(v0, v1) + 0.008), ha="center",
+                       fontsize=6, color=CLEAN if v1 >= v0 else CLS["Eff"])
+        d.axhline(0, color="k", lw=0.6)
+        d.set_xticks(x, raw.index)
+        d.set_ylabel("ΔEff (stim − unstim)")
+        d.set_ylim(0, 0.20)
+        d.set_xlim(-0.55, 2.55)
+        d.legend(frameon=False, loc="upper right", handlelength=1.0, ncol=2)
+    panel(d, "d", "Antigen anchor: direction preserved in 2/3 donors")
+
+    e = axs["e"]
+    if enr is not None and len(enr):
+        r = enr.iloc[0]
+        v = [r["frac_unstim_in_removed"], r["base_rate_unstim_among_all_eff"]]
+        e.bar([0, 1], v, color=[CLS["Eff"], HARD], width=0.58,
+              edgecolor="white", linewidth=0.4)
+        for i, y in enumerate(v):
+            e.text(i, y + 0.014, f"{y:.3f}", ha="center", fontsize=6.5)
+        e.set_ylim(0, 0.52)
+        e.set_xticks([0, 1], ["Removed\nEff", "All Eff\nbaseline"], fontsize=6.5)
+        e.set_ylabel("Fraction unstimulated")
+        e.annotate(f"{r['enrichment_ratio']:.2f}×, p = {r['one_sided_p']:.1e}",
+                   xy=(0.5, 0.47), ha="center", fontsize=6.5)
+    panel(e, "e", "Removed cells: 1.06x enrichment")
+
+    fig.subplots_adjust(left=0.072, right=0.985, top=0.925, bottom=0.10,
+                        wspace=0.42, hspace=0.55)
+    save(fig, "Fig3_noise_and_anchor")
+
+
+def fig4():
+    g = _rd("e05_grl.csv")
+    if g is None:
+        return
+    fig, ax = plt.subplots(1, 3, figsize=(W2, 2.45))
+    sub = g[g["method"].isin(["no_GRL", "GRL"])]
+    lam = sub.groupby("lam").agg(f1=("f1_state", "mean"), da=("donor_auroc", "mean"))
+
+    a = ax[0]
+    a.axvspan(0.45, 0.55, color=CLEAN, alpha=0.10, lw=0)
+    a.plot(lam["da"], lam["f1"], "o-", color="#2C3E50", ms=4, lw=1.0)
+    base = g.loc[g["method"] == "baseline_MLP", "f1_state"].mean()
+    a.axhline(base, ls=":", color=HARD, lw=0.9, label="No adaptation")
+    a.axvline(0.5, ls=":", color=CLEAN, lw=0.9, label="Chance")
+    a.set_xlim(0.30, 1.0)
+    a.set_xlabel("Donor identifiability (AUROC)")
+    a.set_ylabel("State macro-F1")
+    a.annotate("1.0 = perfect leakage", xy=(0.985, 0.596), ha="right", va="bottom",
+               fontsize=6.3, color="0.25")
+    a.legend(frameon=False, loc="upper right", handlelength=1.2)
+
+    axin = a.inset_axes([0.50, 0.10, 0.46, 0.40])
+    axin.axvspan(0.49, 0.51, color=CLEAN, alpha=0.12, lw=0)
+    axin.plot(lam["da"], lam["f1"], "o-", color="#2C3E50", ms=3.4, lw=0.9)
+    for l_, r in lam.iterrows():
+        dy = -7 if float(l_) >= 1 else 5
+        axin.annotate(f"{l_:g}", (r["da"], r["f1"]), textcoords="offset points",
+                      xytext=(0, dy), ha="center", fontsize=6)
+    axin.axvline(0.5, ls=":", color=CLEAN, lw=0.7)
+    axin.set_xlim(0.498, 0.545)
+    axin.set_ylim(0.6050, 0.6120)
+    axin.tick_params(labelsize=5.5, width=0.5, length=1.8, pad=1.5)
+    axin.spines["top"].set_visible(False)
+    axin.spines["right"].set_visible(False)
+    for s_ in axin.spines.values():
+        s_.set_linewidth(0.5)
+    panel(a, "a", "All settings near chance")
+
+    b = ax[1]
+    h = sub.groupby("lam")["hsic"].mean()
+    b.plot(h.index.astype(float), h.values, "s-", color=CLS["Eff"], ms=3.4, lw=1.0)
+    b.set_xlabel("λ")
+    b.set_ylabel("HSIC(z, donor)")
+    b.set_ylim(0.0030, 0.0045)
+    panel(b, "b", "Residual donor signal")
+
+    c = ax[2]
+    per = sub.pivot_table(index="fold", columns="lam", values="f1_state")
+    per.plot(kind="bar", ax=c, width=0.78, color=[HARD, "#CC79A7", CLEAN][:per.shape[1]],
+             edgecolor="white", linewidth=0.3, legend=True)
+    c.set_ylabel("Macro-F1")
+    c.set_xlabel("Held-out donor")
+    c.set_ylim(0.50, 0.70)
+    c.tick_params(axis="x", rotation=0)
+    c.legend(frameon=False, title="λ", title_fontsize=5.8, fontsize=5.8, ncol=3,
+             loc="upper right", columnspacing=0.8, handlelength=0.9,
+             handletextpad=0.35, borderaxespad=0.1)
+    panel(c, "c", "Per-donor results")
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "Fig4_donor_confounding")
+
+
+def fig5():
+    cf = _rd("e06_conformal.csv")
+    if cf is None:
+        return
+    ca, ct, s = _rd("e06_calibration.csv"), _rd("e06b_calibration.csv"), _js("e06_summary.json")
+    fig, ax = plt.subplots(1, 3, figsize=(W2, 2.45))
+
+    a = ax[0]
+    eg = cf.groupby("method")[["coverage", "coverage_dev", "mean_set_size"]].mean()
+    eg = eg.reindex([m for m in ["Mondrian", "global"] if m in eg.index])
+    x = np.arange(len(eg))
+    a.bar(x, eg["coverage"], color=[CLEAN, HARD][:len(eg)], width=0.55,
+          edgecolor="white", linewidth=0.4)
+    a.axhline(0.9, ls="--", color="k", lw=0.8)
+    a.set_xticks(x, ["Mondrian\n(donor-stratified)", "Global"][:len(eg)], fontsize=6.3)
+    a.set_ylim(0.75, 1.0)
+    a.set_ylabel("Empirical coverage")
+    bar_cols = [CLEAN, HARD][:len(eg)]
+    for i, (cov, sz, bc) in enumerate(zip(eg["coverage"], eg["mean_set_size"], bar_cols)):
+        dark = bc != CLEAN
+        a.text(i, cov - 0.038, f"{cov:.3f}\nsize {sz:.2f}", ha="center", fontsize=6.3,
+               color="#1a1a1a" if dark else "white")
+    a.annotate("nominal 0.90", xy=(0.5, 0.906), ha="center", va="bottom",
+               fontsize=6.3, color="0.15")
+    panel(a, "a", "Conformal coverage")
+
+    b = ax[1]
+    if ca is not None:
+        x = np.arange(len(ca))
+        b.bar(x - 0.19, ca["ece"], 0.36, color=WARN, label="Before", edgecolor="white", linewidth=0.4)
+        if ct is not None:
+            b.bar(x + 0.19, ct["ece_after"], 0.36, color=CLEAN, label="After",
+                  edgecolor="white", linewidth=0.4)
+        b.axhline(0.05, ls="--", color="#2C3E50", lw=0.8)
+        b.set_xticks(x, ca["fold"])
+        b.set_ylabel("ECE")
+        b.set_xlabel("Held-out donor")
+        b.set_ylim(0, 0.20)
+        b.legend(frameon=False, loc="upper left", handlelength=1.0)
+        ttl = f"ECE {ca['ece'].mean():.3f}"
+        if ct is not None:
+            ttl += f" → {ct['ece_after'].mean():.3f}"
+        panel(b, "b", ttl)
+
+    c = ax[2]
+    if s:
+        v = s["vpc"]
+        c.bar([0, 1], [v["mean"], 1 - v["mean"]], color=[CLS["Eff"], HARD], width=0.55,
+              edgecolor="white", linewidth=0.4)
+        c.errorbar([0], [v["mean"]], yerr=[[v["mean"] - v["ci95"][0]], [v["ci95"][1] - v["mean"]]],
+                   fmt="none", ecolor="k", capsize=2.5, lw=0.8)
+        c.set_ylim(0, 1)
+        c.set_xticks([0, 1], ["Donor\nrandom effect", "Residual"], fontsize=6.3)
+        c.set_ylabel("Variance share")
+        panel(c, "c", f"VPC = {v['mean']:.2f}")
+    fig.tight_layout(w_pad=1.8)
+    save(fig, "Fig5_calibration_conformal")
+
+
+def fig6():
+    g, oo, rc = _rd("e07_grid.csv"), _rd("e07_ood.csv"), _rd("e07_riskcov.csv")
+    if g is None:
+        return
+    fig, ax = plt.subplots(1, 3, figsize=(W2, 2.35))
+
+    a = ax[0]
+    sh, lab_ = ["S0_same_donor", "S1_cross_donor"], ["Same donor", "Cross donor"]
+    rates = sorted(g["noise"].unique())
+    M = np.full((len(sh), len(rates)), np.nan)
+    for i, sv in enumerate(sh):
+        for j, r in enumerate(rates):
+            v = g[(g["shift"] == sv) & (g["noise"] == r)]["f1"]
+            if len(v) and not np.isnan(v.iloc[0]):
+                M[i, j] = v.iloc[0]
+    im = a.imshow(M, cmap=CMAP, vmin=0.58, vmax=0.66, aspect="auto")
+    a.set_xticks(range(len(rates)), [f"{r:.0%}" for r in rates], fontsize=6.5)
+    a.set_yticks(range(len(sh)), lab_, fontsize=6.5)
+    for i in range(len(sh)):
+        for j in range(len(rates)):
+            if not np.isnan(M[i, j]):
+                a.text(j, i, f"{M[i, j]:.3f}", ha="center", va="center", fontsize=6.8,
+                       color=_tcolor(M[i, j], 0.58, 0.66))
+    a.set_xlabel("Injected noise rate")
+    cb = plt.colorbar(im, ax=a, fraction=0.046, pad=0.03)
+    cb.set_label("Macro-F1", fontsize=6.5)
+    cb.ax.tick_params(labelsize=6, width=0.6, length=2)
+    cb.outline.set_linewidth(0.4)
+    panel(a, "a", "Achievable grid")
+
+    b = ax[1]
+    if rc is not None:
+        for sv, col, lb in zip(sh, [HARD, CLEAN], ["Same donor", "Cross donor"]):
+            sub = rc[rc["shift"] == sv]
+            b.plot(sub["noise"], sub["aurc"], "o-", color=col, ms=2.8, lw=1.0, label=lb)
+        b.set_xlabel("Injected noise rate")
+        b.set_ylabel("AURC (lower is better)")
+        b.set_ylim(0.13, 0.23)
+        b.legend(frameon=False, handlelength=1.2)
+    panel(b, "b", "Risk–coverage area")
+
+    c = ax[2]
+    if oo is not None:
+        sub = oo[(oo["shift"] == "S1_cross_donor")].dropna(subset=["auroc"])
+        piv = sub.pivot_table(index="detector", columns="noise", values="auroc").dropna(how="all")
+        piv = piv.loc[piv.mean(axis=1).sort_values(ascending=False).index]
+        piv.plot(kind="bar", ax=c, width=0.78, edgecolor="white", linewidth=0.3,
+                 color=["#8C8C8C", "#56B4E9", "#E69F00", "#D55E00"][:piv.shape[1]], legend=True)
+        c.axhline(0.5, ls=":", color="k", lw=0.7)
+        c.set_ylabel("OOD AUROC")
+        c.set_xlabel("")
+        c.tick_params(axis="x", rotation=20)
+        for t in c.get_xticklabels():
+            t.set_fontsize(6)
+        c.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.85,
+                 title="Noise", title_fontsize=6, fontsize=6, ncol=2, loc="upper right",
+                 handlelength=0.9, handletextpad=0.3, columnspacing=0.8, borderpad=0.25)
+        c.set_ylim(0.35, 0.92)
+    panel(c, "c", "OOD detectors (cross-donor)")
+    fig.tight_layout(w_pad=1.6)
+    save(fig, "Fig6_boundary")
+
+
+if __name__ == "__main__":
+    print("Rendering EN figures ...")
+    fig2(); fig3(); fig4(); fig5(); fig6()
+    print(f"done -> {FIG}")

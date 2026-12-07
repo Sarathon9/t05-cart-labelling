@@ -1,0 +1,65 @@
+noise,shift,detector,auroc,note
+0.0,S0_same_donor,MSP,,同分布无 OOD 定义
+0.0,S0_same_donor,energy,,同分布无 OOD 定义
+0.0,S0_same_donor,Mahalanobis,,同分布无 OOD 定义
+0.0,S0_same_donor,kNN,,同分布无 OOD 定义
+0.0,S1_cross_donor,MSP,0.4678732608209162,
+0.0,S1_cross_donor,energy,0.4678732608209162,
+0.0,S1_cross_donor,Mahalanobis,0.6527795986674026,
+0.0,S1_cross_donor,kNN,0.5009616161536447,
+0.0,S1_cross_donor,MSP,0.4741524021065362,
+0.0,S1_cross_donor,energy,0.4741524021065362,
+0.0,S1_cross_donor,Mahalanobis,0.8110235968026235,
+0.0,S1_cross_donor,kNN,0.6364785780132151,
+0.0,S1_cross_donor,MSP,0.5880582021781245,
+0.0,S1_cross_donor,energy,0.5880582007520183,
+0.0,S1_cross_donor,Mahalanobis,0.7762007020646706,
+0.0,S1_cross_donor,kNN,0.6729825972858352,
+0.1,S0_same_donor,MSP,,同分布无 OOD 定义
+0.1,S0_same_donor,energy,,同分布无 OOD 定义
+0.1,S0_same_donor,Mahalanobis,,同分布无 OOD 定义
+0.1,S0_same_donor,kNN,,同分布无 OOD 定义
+0.1,S1_cross_donor,MSP,0.46887676245148446,
+0.1,S1_cross_donor,energy,0.46887676245148446,
+0.1,S1_cross_donor,Mahalanobis,0.6527795986674026,
+0.1,S1_cross_donor,kNN,0.5009616161536447,
+0.1,S1_cross_donor,MSP,0.465665947602458,
+0.1,S1_cross_donor,energy,0.465665946151749,
+0.1,S1_cross_donor,Mahalanobis,0.8110235968026235,
+0.1,S1_cross_donor,kNN,0.6364785780132151,
+0.1,S1_cross_donor,MSP,0.6048324726939237,
+0.1,S1_cross_donor,energy,0.6048324726939237,
+0.1,S1_cross_donor,Mahalanobis,0.7762007020646706,
+0.1,S1_cross_donor,kNN,0.6729825972858352,
+0.2,S0_same_donor,MSP,,同分布无 OOD 定义
+0.2,S0_same_donor,energy,,同分布无 OOD 定义
+0.2,S0_same_donor,Mahalanobis,,同分布无 OOD 定义
+0.2,S0_same_donor,kNN,,同分布无 OOD 定义
+0.2,S1_cross_donor,MSP,0.4778124982099988,
+0.2,S1_cross_donor,energy,0.47781249674203274,
+0.2,S1_cross_donor,Mahalanobis,0.6527795986674026,
+0.2,S1_cross_donor,kNN,0.5009616161536447,
+0.2,S1_cross_donor,MSP,0.41449259649248515,
+0.2,S1_cross_donor,energy,0.41449259504177616,
+0.2,S1_cross_donor,Mahalanobis,0.8110235968026235,
+0.2,S1_cross_donor,kNN,0.6364785780132151,
+0.2,S1_cross_donor,MSP,0.6085092625726586,
+0.2,S1_cross_donor,energy,0.608509265424871,
+0.2,S1_cross_donor,Mahalanobis,0.7762007020646706,
+0.2,S1_cross_donor,kNN,0.6729825972858352,
+0.3,S0_same_donor,MSP,,同分布无 OOD 定义
+0.3,S0_same_donor,energy,,同分布无 OOD 定义
+0.3,S0_same_donor,Mahalanobis,,同分布无 OOD 定义
+0.3,S0_same_donor,kNN,,同分布无 OOD 定义
+0.3,S1_cross_donor,MSP,0.5160844341691906,
+0.3,S1_cross_donor,energy,0.5160844327012245,
+0.3,S1_cross_donor,Mahalanobis,0.6527795986674026,
+0.3,S1_cross_donor,kNN,0.5009616161536447,
+0.3,S1_cross_donor,MSP,0.5123394403190343,
+0.3,S1_cross_donor,energy,0.5123394403190343,
+0.3,S1_cross_donor,Mahalanobis,0.8110235968026235,
+0.3,S1_cross_donor,kNN,0.6364785780132151,
+0.3,S1_cross_donor,MSP,0.5503504380768669,
+0.3,S1_cross_donor,energy,0.5503504409290794,
+0.3,S1_cross_donor,Mahalanobis,0.7762007020646706,
+0.3,S1_cross_donor,kNN,0.6729825972858352,

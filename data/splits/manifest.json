@@ -1,0 +1,44 @@
+{
+  "source_h5ad": "data/interim/gse145809_qc.h5ad",
+  "n_cells": 56450,
+  "n_genes": 20292,
+  "rng": 20261116,
+  "scheme_loo_donor": {
+    "file": "loo_donor.csv",
+    "donors": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "cells_per_fold_test": {
+      "D1": 18306,
+      "D2": 19082,
+      "D3": 19062
+    },
+    "cells_per_fold_train": {
+      "D1": 38144,
+      "D2": 37368,
+      "D3": 37388
+    },
+    "rule": "for fold X: test = rows with fold == X; train = all others. No cell appears in both. Product-side subset = cell_type == 'CART'.",
+    "sha256": "d114dd6a1f7b3643923326b18084cef6ae7add44d69bcd3a6461b768936d5a75"
+  },
+  "scheme_cell_5fold_product": {
+    "file": "cell_5fold_product.csv",
+    "n_cells": 39424,
+    "cells_per_fold": {
+      "0": 7885,
+      "1": 7885,
+      "2": 7885,
+      "3": 7885,
+      "4": 7884
+    },
+    "rule": "reference ONLY, reproduces the leakage contrast in E04. Not used by any reported result.",
+    "sha256": "28bb828ef70aa79f57bbcba13e868c101c9de90e9e632ffdc1e6b2ada03f67b2"
+  },
+  "subset_product": {
+    "n_cells": 39424,
+    "definition": "cell_type == 'CART' in the h5ad obs",
+    "note": "paper-side analysis uses 39,424 product cells; the remaining cells are PBMC / leukapheresis and serve the lineage contrast only."
+  }
+}

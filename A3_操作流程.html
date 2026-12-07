@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 双人盲评 · 具体操作流程</title><style>
+:root{--ink:#1d2129;--sub:#5c6470;--line:#e5e7eb;--bg:#f7f7f8;--card:#fff;
+--accent:#0f6e56;--warn:#b45309;--bad:#b42318;--blue:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:36px 24px 90px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:-.3px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:26px}
+h2{font-size:18px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h2 .n{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;
+background:var(--accent);color:#fff;border-radius:50%;font-size:14px;margin-right:9px;vertical-align:2px}
+h3{font-size:14.5px;margin:20px 0 6px;color:var(--accent)}
+p{margin:9px 0}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px;
+font:12.5px/1.5 "Cascadia Code",Consolas,monospace;color:#243b53}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;background:var(--card)}
+th,td{text-align:left;padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+th{background:#f1f3f6;font-weight:600}
+.note{background:#fdf6e3;border-left:3px solid var(--warn);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#5b4a1f;margin:12px 0}
+.bad{background:#fef3f2;border-left:3px solid var(--bad);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#5c1f1a;margin:12px 0}
+.ok{background:#eef7f3;border-left:3px solid var(--accent);padding:10px 14px;
+border-radius:0 6px 6px 0;font-size:14px;color:#0b3b2e;margin:12px 0}
+ol,ul{margin:10px 0 10px 22px;padding:0}
+li{margin:7px 0}
+pre{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+overflow-x:auto;font:12.5px/1.65 "Cascadia Code",Consolas,monospace;white-space:pre-wrap}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:14px 18px;margin:12px 0}
+.step .h{font-weight:600;color:var(--accent);margin-bottom:4px}
+.kbd{display:inline-block;min-width:22px;text-align:center;padding:1px 6px;
+border:1px solid #c9ced6;border-bottom-width:2px;border-radius:5px;background:#fff;
+font:12px/1.6 Consolas,monospace;margin:0 2px}
+.screen{border:1px solid var(--line);border-radius:10px;background:var(--card);
+padding:0;overflow:hidden;margin:14px 0;font-size:13px}
+.screen .top{background:#f1f3f6;padding:8px 14px;border-bottom:1px solid var(--line);
+display:flex;gap:14px;color:var(--sub);font-size:12.5px}
+.screen .body{padding:14px}
+.screen .qcline{color:var(--sub);font-size:12.5px;margin-bottom:10px}
+.screen .grp{color:var(--sub);font-size:11.5px;margin:8px 0 3px;letter-spacing:.4px}
+.screen .row{display:flex;align-items:center;gap:8px;font:12.5px/1.9 Consolas,monospace}
+.screen .row .g{width:58px;color:#333}
+.screen .row .track{flex:1;height:9px;background:#f2f4f7;border-radius:5px;position:relative;overflow:hidden}
+.screen .row .track i{position:absolute;top:0;bottom:0;border-radius:5px}
+.screen .btns{display:flex;gap:8px;margin-top:14px}
+.screen .btns span{flex:1;text-align:center;border:1px solid #c9ced6;border-radius:8px;
+padding:9px 0;font-size:12.5px;background:#fff}
+.tag{display:inline-block;background:#eef1f5;color:#3d4654;border-radius:4px;
+padding:0 6px;font-size:11.5px;margin-left:6px}
+.chk{list-style:none;margin-left:0}
+.chk li:before{content:"☐ ";color:var(--sub)}
+</style></head>
+<body><div class="wrap">
+
+<h1>A3 双人盲评 · 具体操作流程</h1>
+<div class="sub">T05 · 从「发两张表」到「拿到 κ 和真实噪声率」，一共 7 步｜总耗时约 5 小时（其中 4 小时是人工标注）</div>
+
+<div class="ok"><b>一句话：</b>你找两个人，各花 2 小时在网页上按 <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> 给细胞分类；第三个人花 1 小时只判两人分歧的那些；剩下的全由脚本算。</div>
+
+<h2><span class="n">1</span>开工前：把人凑齐、把尺子定死</h2>
+
+<p>需要 <b>3 个人</b>，可以是同一批人：</p>
+<table>
+<thead><tr><th>角色</th><th>干什么</th><th>要求</th><th>耗时</th></tr></thead>
+<tbody>
+<tr><td><b>标记者 A</b>（你）</td><td>用 A 表标 840 个细胞</td><td rowspan="2">能读懂规则卡即可，<b>不需要是 CAR-T 专家</b></td><td>约 2 h</td></tr>
+<tr><td><b>标记者 B</b></td><td>用 B 表标 840 个细胞</td><td>约 2 h</td></tr>
+<tr><td><b>裁决人 C</b></td><td>只判 A、B 意见不同的那批（预计 150–300 个）</td><td>最好比 A、B 更熟单细胞</td><td>约 1 h</td></tr>
+</tbody></table>
+
+<div class="note"><b>第一步不是标，是三个人一起把规则卡过一遍。</b>
+规则卡在 <code>A3_盲评操作手册.html</code> 第 3 节。念一遍，谁有歧义当场提、当场改。
+改完在手册顶部写上「冻结日期 2026-__-__」，<b>之后就一个字都不能再改</b>——
+中途改规则，A、B 用的就不是同一把尺子，κ 算出来没有意义，整套作废。</div>
+
+<p>冻结前必须确认一件事：规则卡里那套「组内 top-2 z 均值，领先次高 ≥0.2」的规则，
+机械执行下「无法判断」约占 <b>15%</b>。如果你试标时发现「无法判断」多得离谱（比如超过三成），
+说明规则卡还要调，别硬标。</p>
+
+<h2><span class="n">2</span>把表发给两个人（5 分钟）</h2>
+
+<p>在 <code>D:\t05\audit\</code> 下，只发这两个文件，<b>一个都不能多发</b>：</p>
+
+<table>
+<thead><tr><th>发给谁</th><th>发哪个文件</th><th>怎么发</th></tr></thead>
+<tbody>
+<tr><td>标记者 A（你）</td><td><code>A3_标注表_A.html</code></td><td>双击即可，不用装任何东西</td></tr>
+<tr><td>标记者 B</td><td><code>A3_标注表_B.html</code></td><td>微信/邮件发过去，对方下载后双击</td></tr>
+</tbody></table>
+
+<div class="bad"><b>绝对不要发的文件：</b><code>a3_key.csv</code>（里面有每个细胞的标准答案、供体、条件、机器标签）、
+<code>a3_payload_*.json</code>、<code>a3_map_*.csv</code>。
+发错任何一个，整个盲评变成开卷考试，作废。</div>
+
+<p>两个表是<b>单文件离线网页</b>（128 KB，数据全嵌在里面），不联网也能用，
+在手机上打开也行但不好按，建议用电脑。</p>
+
+<h2><span class="n">3</span>先试标 20 个，找规则卡的坑（20 分钟）</h2>
+
+<p>别一上来就埋头标 840 个。先标 20 个，看看规则卡顺不顺手。</p>
+
+<div class="step">
+<div class="h">怎么做</div>
+<ol>
+<li>双击 <code>A3_标注表_A.html</code>，浏览器打开。</li>
+<li>标 20 个（大概 2 分钟）。</li>
+<li>停下来，问自己三个问题：<br>
+① 有没有哪个细胞，你按规则卡判出来是 A，但直觉觉得应该是 B？<br>
+② 「领先 0.2」这个门槛，是不是经常卡在边界上让你纠结？<br>
+③ 「无法判断」你一共按了几次？如果 20 个里按了 5 次以上，规则卡有问题。</li>
+<li>要改规则 → 和 B 商量 → 改手册 → <b>连按 <span class="kbd">←</span> 二十次</b>把刚才 20 个退回去，用新规则重标。</li>
+<li>不改了 → 记下冻结日期，开始正式标。</li>
+</ol>
+</div>
+
+<p><span class="kbd">←</span> 的作用是「退回上一题并清空它的答案」，
+所以它可以一路退回去重标，也可以用来检查自己刚才是不是按错了。</p>
+
+<h2><span class="n">4</span>正式标注：界面怎么读、手怎么按（每人 2 小时）</h2>
+
+<h3>界面长这样</h3>
+
+<div class="screen">
+<div class="top"><span>标记者 A</span><span>137 / 840</span><span>00:42:11</span></div>
+<div class="body">
+  <div class="qcline">样本 4PTD8Z</div>
+  <div class="qcline">检出基因 <b>795</b> · UMI <b>2876</b> · 线粒体 <b>2.68%</b></div>
+  <div class="grp">Effector</div>
+  <div class="row"><span class="g">GZMB</span><span class="track"><i style="left:39%;width:11%;background:#d9d9d9"></i></span><span>-0.9</span></div>
+  <div class="row"><span class="g">NKG7</span><span class="track"><i style="left:31%;width:19%;background:#d9d9d9"></i></span><span>-1.5</span></div>
+  <div class="grp">Exhaustion</div>
+  <div class="row"><span class="g">PDCD1</span><span class="track"><i style="left:50%;width:4%;background:#cc79a7"></i></span><span>0.3</span></div>
+  <div class="grp">Memory</div>
+  <div class="row"><span class="g">IL7R</span><span class="track"><i style="left:50%;width:20%;background:#0072b2"></i></span><span>1.6</span></div>
+  <div class="btns"><span>Effector <b>1</b></span><span>Exhausted <b>2</b></span><span>Memory <b>3</b></span><span>无法判断 <b>4</b></span></div>
+</div>
+</div>
+
+<table>
+<thead><tr><th>区域</th><th>是什么</th><th>怎么用</th></tr></thead>
+<tbody>
+<tr><td>顶部三个标签</td><td>标记者身份 / 已标几个 / 已用时间</td><td>看到 <code>840 / 840</code> 就是标完了</td></tr>
+<tr><td>样本 XXXXXX</td><td>随机编号，<b>和真实细胞身份无关</b></td><td>只用来对号，不用记</td></tr>
+<tr><td>检出基因 / UMI / 线粒体</td><td>三个质控数</td><td>检出基因 &lt;500 或线粒体 &gt;10% → 按 <span class="kbd">4</span></td></tr>
+<tr><td>三组基因条</td><td>Effector / Exhaustion / Memory 各 6 个基因</td><td><b>条向右越长 = 表达越高</b>，灰色向左 = 低于平均。右边数字是 z 值</td></tr>
+<tr><td>四个按钮</td><td>对应 <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span></td><td>按一下就自动跳下一个</td></tr>
+</tbody></table>
+
+<h3>键位</h3>
+<table>
+<thead><tr><th>键</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td><span class="kbd">1</span></td><td>Effector（效应型）</td></tr>
+<tr><td><span class="kbd">2</span></td><td>Exhausted（耗竭型）</td></tr>
+<tr><td><span class="kbd">3</span></td><td>Memory（记忆型）</td></tr>
+<tr><td><span class="kbd">4</span></td><td>无法判断（信息不足就按这个，<b>不要猜</b>）</td></tr>
+<tr><td><span class="kbd">←</span></td><td>退回上一题重标</td></tr>
+</tbody></table>
+
+<div class="ok"><b>关掉不丢进度。</b>进度存在浏览器本地，标到一半关电脑、第二天再打开会从上次的位置接着来。
+但<b>不能换浏览器、不能换电脑、不能清缓存、不能用无痕模式</b>——那会从零开始。</div>
+
+<div class="note"><b>标的时候别商量。</b>两个人在同一间屋子标，看到有意思的细胞别讨论。
+一讨论，一致性就虚高，等于白做。要讨论就等全部标完。</div>
+
+<h3>速度参考</h3>
+<p>840 个细胞，平均每个 6–8 秒，纯标 1.5 小时。加上走神、喝水、纠结难的，留 <b>2 小时</b>。
+建议每标 200 个歇 5 分钟——后半程手快了眼会花，容易连按错键（错了按 <span class="kbd">←</span> 回退）。</p>
+
+<h2><span class="n">5</span>导出、核对（每人 1 分钟）</h2>
+
+<p>标完最后一题，页面会变成「全部标完了」，下面有个<b>下载 CSV</b> 按钮。</p>
+
+<div class="step">
+<div class="h">A 的操作</div>
+<ol>
+<li>点「下载 CSV」→ 浏览器下到「下载」文件夹，文件名叫 <code>A3_A.csv</code>。</li>
+<li>把它移到 <code>D:\t05\audit\</code>，<b>文件名一个字都不要改</b>。</li>
+</ol>
+</div>
+
+<div class="step">
+<div class="h">B 的操作</div>
+<ol>
+<li>点「下载 CSV」→ 得到 <code>A3_B.csv</code>。</li>
+<li>微信发回给你。你收到后放进 <code>D:\t05\audit\</code>。</li>
+</ol>
+</div>
+
+<div class="bad"><b>千万别用 Excel 打开再另存。</b>
+一是 Excel 会改编码（中文变乱码），二是 B 表的 <code>order</code> 列会被转成科学计数法，
+后面按顺序号回接就全错位了。要看得用记事本，或者直接不看。</div>
+
+<h2><span class="n">6</span>先算一致性（1 分钟）</h2>
+
+<pre>cd /d/t05
+D:\anaconda\envs\t05\python.exe audit\a3_agreement.py --a audit\A3_A.csv --b audit\A3_B.csv</pre>
+
+<p>屏幕上会打印一段表，重点看前几行：</p>
+
+<table>
+<thead><tr><th>看到什么</th><th>说明什么</th><th>怎么办</th></tr></thead>
+<tbody>
+<tr><td><b>κ ≥ 0.6</b></td><td>两人的尺子基本一致，判断标准清楚</td><td>往下走，做裁决</td></tr>
+<tr><td>κ 0.4–0.6</td><td>中等一致，某些类别上有分歧</td><td>正常，裁决后照样能用，写进 Discussion</td></tr>
+<tr><td>κ &lt; 0.4</td><td>尺子不一致，问题在规则卡不在数据</td><td><b>停下来</b>，查是哪一类在打架（看混淆），改规则重标</td></tr>
+<tr><td>「标记者 A 重测 κ」明显低于总体 κ</td><td>你自己前后判得不一致，标准不稳</td><td>规则卡太模糊，重新冻结一次</td></tr>
+</tbody></table>
+
+<p>这一步<b>先别看噪声率</b>。因为此时还没有裁决，脚本用的是「两人一致才算真值」的临时口径，
+算出来的数字偏乐观，只供流程自检，不能写进论文。</p>
+
+<h2><span class="n">7</span>裁决分歧（裁决人 1 小时）</h2>
+
+<p>跑一条命令，自动把两人意见不同的细胞挑出来，生成一张只含分歧的裁决页：</p>
+
+<pre>D:\anaconda\envs\t05\python.exe audit\a3_adjudicate.py</pre>
+
+<p>它会打印类似：<code>分歧 218 个（占双方都标过的 26.0%）</code>，并生成两个文件：</p>
+
+<table>
+<thead><tr><th>文件</th><th>给谁</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>audit\A3_裁决表.html</code></td><td><b>裁决人</b></td><td>只含分歧细胞，界面和 A/B 表一模一样</td></tr>
+<tr><td><code>audit\a3_disagree_list.csv</code></td><td>你自己</td><td>分歧清单，带两人各自的选择，<b>不要给裁决人</b></td></tr>
+</tbody></table>
+
+<div class="ok"><b>裁决页上看不到 A 和 B 各自选了什么。</b>这是故意的——
+如果让裁决人看到两人意见，他会不自觉往其中一边靠，这个「第三人独立判断」就不成立了。
+你要在论文里写的是 third adjudicator <i>blinded to both raters' labels</i>，得名副其实。</div>
+
+<p>裁决人流程和标注完全一样：双击打开 → 按 <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> → 标完点「下载 CSV」→ 得到 <code>A3_ADJ.csv</code>。</p>
+
+<h3>最后跑一次，出正式结果</h3>
+
+<pre>D:\anaconda\envs\t05\python.exe audit\a3_agreement.py --a audit\A3_A.csv --b audit\A3_B.csv --adj audit\A3_ADJ.csv</pre>
+
+<p>这次输出的标题会变成「<b>裁决后全样本</b>」——两人一致的取共识、分歧的取裁决，
+全 840 个细胞都有真值，数字才能引用。输出写到 <code>audit\a3_results.csv</code> 和 <code>a3_results.md</code>。</p>
+
+<h2><span class="n">8</span>你最后拿到四个数</h2>
+
+<table>
+<thead><tr><th>数</th><th>用在哪</th></tr></thead>
+<tbody>
+<tr><td><b>加权估计总体弱标签错误率</b></td><td>和 A1 估的 0.281 对照，C1 从「估得准」升级成「估得准而且值对」</td></tr>
+<tr><td><b>W1 / W2 / W3 / fused 各自与人判的一致率</b></td><td>回答 κ=0.12 到底是噪声还是抽象层差异——这是 C1 最容易被问的地方</td></tr>
+<tr><td><b>清洗 precision / recall</b></td><td>把 C1 从「方向对、幅度小」救回来：剔掉的细胞里 X% 确实是错标</td></tr>
+<tr><td><b>Cohen's κ / PABAK / AC1 / 重测 κ</b></td><td>Methods 必报，只报 κ 会被方法学审稿人抓</td></tr>
+</tbody></table>
+
+<h2><span class="n">9</span>出问题了怎么办</h2>
+
+<table>
+<thead><tr><th>现象</th><th>原因</th><th>解决</th></tr></thead>
+<tbody>
+<tr><td>双击 HTML，浏览器一片空白</td><td>极少数旧版 IE 内核打不开</td><td>用 Chrome / Edge 打开，右键「打开方式」</td></tr>
+<tr><td>打开后进度是 0 / 840，但明明标过</td><td>换了浏览器或清了缓存</td><td>换回原来的浏览器；实在不行只能重标</td></tr>
+<tr><td>基因条不显示，只有数字</td><td>浏览器太旧不支持</td><td>升级 Chrome / Edge</td></tr>
+<tr><td>跑脚本报「B 表缺 order 列」</td><td>B 表被 Excel 打开另存过</td><td>让对方重新点「下载 CSV」，不要经手 Excel</td></tr>
+<tr><td>跑脚本报「样本 840，两人都标完 612」</td><td>有一方没标完就导出了</td><td>让他打开页面接着标到 840 再导出</td></tr>
+<tr><td>两人零分歧</td><td>不是好事，通常意味着两人商量过，或者同一个人标了两遍</td><td>查重测 κ；若接近 1.0 基本可断定作弊</td></tr>
+<tr><td>分歧特别多（&gt;50%）</td><td>规则卡太模糊，或一方没认真读</td><td>看哪一类在打架，重冻结规则再来一轮</td></tr>
+</tbody></table>
+
+<h2><span class="n">10</span>清单：照着勾</h2>
+
+<ul class="chk">
+<li>凑齐 A、B、C 三个人</li>
+<li>三人一起过规则卡，改完<b>写上冻结日期</b></li>
+<li><code>A3_标注表_A.html</code> 发给自己，<code>A3_标注表_B.html</code> 发给 B</li>
+<li>各自试标 20 个，确认规则卡可用（「无法判断」不超过三成）</li>
+<li>A 标完 840 → 导出 <code>A3_A.csv</code> → 放进 <code>D:\t05\audit\</code></li>
+<li>B 标完 840 → 导出 <code>A3_B.csv</code> → 发回 → 放进同一个目录</li>
+<li>跑 <code>a3_agreement.py</code>，看 κ 是否 ≥0.4</li>
+<li>跑 <code>a3_adjudicate.py</code>，生成裁决页</li>
+<li>C 裁决完 → 导出 <code>A3_ADJ.csv</code> → 放进同一目录</li>
+<li>跑 <code>a3_agreement.py ... --adj audit\A3_ADJ.csv</code></li>
+<li>把 <code>a3_results.md</code> 里的四个数抄进论文 Methods 和 Results</li>
+</ul>
+
+<div class="note"><b>最后一句提醒：</b>这套东西的价值全在「两张表在标完之前谁也看不到对方、谁也看不到答案」。
+任何一处走漏（比如你顺手把 <code>a3_key.csv</code> 发过去问「你看这几个是不是标错了」），
+κ 和噪声率就全部作废，而且作废得不留痕迹——数字看着正常，但已经不是独立判断了。</div>
+
+<div class="sub" style="margin-top:40px;border-top:1px solid var(--line);padding-top:14px">
+相关文件：<code>A3_盲评操作手册.html</code>（原理与规则卡）·
+<code>audit\a3_sample.py</code>（抽样）·
+<code>audit\a3_adjudicate.py</code>（分歧提取）·
+<code>audit\a3_agreement.py</code>（统计）
+</div>
+
+</div></body></html>

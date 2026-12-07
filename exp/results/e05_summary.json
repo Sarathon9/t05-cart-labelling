@@ -1,0 +1,5 @@
+{
+  "agg": "{'f1_mean': {'GRL': 0.6074, 'baseline_MLP': 0.62, 'baseline_center': 0.6152, 'no_GRL': 0.6092}, 'f1_min': {'GRL': 0.5873, 'baseline_MLP': 0.6004, 'baseline_center': 0.5952, 'no_GRL': 0.5898}, 'donor_auroc_mean': {'GRL': 0.5224, 'baseline_MLP': nan, 'baseline_center': nan, 'no_GRL': 0.5133}, 'hsic_mean': {'GRL': 0.0039, 'baseline_MLP': nan, 'baseline_center': nan, 'no_GRL': 0.0041}}",
+  "by_lambda": "{'f1': {0.0: 0.6092, 0.2: 0.608, 1.0: 0.6068}, 'donor_auroc': {0.0: 0.5133, 0.2: 0.5362, 1.0: 0.5086}, 'hsic': {0.0: 0.0041, 0.2: 0.0041, 1.0: 0.0036}}",
+  "runtime_sec": "1160.4"
+}

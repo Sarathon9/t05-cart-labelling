@@ -1,0 +1,49 @@
+{
+  "baseline_noise_est": 0.28121621119949264,
+  "mae_increment": 0.03703367649249805,
+  "mae_increment_max": 0.08242531801922565,
+  "mae_total": 0.03703367649249806,
+  "slope": 0.7277152095749455,
+  "slope_ci_note": "3 个供体 × 4 档，斜率的不确定性见 per-fold 散点",
+  "intercept": 0.0038090420712601717,
+  "r2": 0.9972659213147078,
+  "table": [
+    {
+      "rate": 0.0,
+      "est_mean": 0.2812,
+      "est_sd": 0.0116,
+      "increment": 0.0,
+      "abs_err_increment": 0.0,
+      "total_expected": 0.2812,
+      "abs_err_total": 0.0
+    },
+    {
+      "rate": 0.1,
+      "est_mean": 0.3609,
+      "est_sd": 0.008,
+      "increment": 0.0796,
+      "abs_err_increment": 0.0204,
+      "total_expected": 0.3812,
+      "abs_err_total": 0.0204
+    },
+    {
+      "rate": 0.2,
+      "est_mean": 0.4359,
+      "est_sd": 0.0062,
+      "increment": 0.1546,
+      "abs_err_increment": 0.0454,
+      "total_expected": 0.4812,
+      "abs_err_total": 0.0454
+    },
+    {
+      "rate": 0.3,
+      "est_mean": 0.4988,
+      "est_sd": 0.009,
+      "increment": 0.2176,
+      "abs_err_increment": 0.0824,
+      "total_expected": 0.5812,
+      "abs_err_total": 0.0824
+    }
+  ],
+  "note": "基线噪声不是误差，是真实数据的三源分歧；A1 只能验证「增量能否被复原」。报告里必须区分这两个口径，否则 MAE 会被自己算出来的基线噪声撑大。"
+}

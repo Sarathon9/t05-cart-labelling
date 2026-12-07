@@ -1,0 +1,31 @@
+================================================================
+E05 供体不变表示（GRL）+ 负对照
+================================================================
+细胞 39424，特征 50，供体 ['D1', 'D2', 'D3']
+谱系: CD8+ 0.44 / CD4+ 0.56
+  fold D1 λ=0.0  F1=0.5898 donorAUROC=0.5350 HSIC=0.004 lineageAUROC=0.621
+  fold D1 λ=0.2  F1=0.5897 donorAUROC=0.5389 HSIC=0.004 lineageAUROC=0.633
+  fold D1 λ=1.0  F1=0.5873 donorAUROC=0.4969 HSIC=0.003 lineageAUROC=0.668
+  fold D2 λ=0.0  F1=0.6128 donorAUROC=0.4874 HSIC=0.004 lineageAUROC=0.624
+  fold D2 λ=0.2  F1=0.6151 donorAUROC=0.5196 HSIC=0.004 lineageAUROC=0.637
+  fold D2 λ=1.0  F1=0.6148 donorAUROC=0.5072 HSIC=0.003 lineageAUROC=0.681
+  fold D3 λ=0.0  F1=0.6251 donorAUROC=0.5174 HSIC=0.005 lineageAUROC=0.663
+  fold D3 λ=0.2  F1=0.6192 donorAUROC=0.5500 HSIC=0.005 lineageAUROC=0.664
+  fold D3 λ=1.0  F1=0.6182 donorAUROC=0.5216 HSIC=0.004 lineageAUROC=0.667
+
+按方法汇总：
+                 f1_mean  f1_min  donor_auroc_mean  hsic_mean
+method                                                       
+GRL               0.6074  0.5873            0.5224     0.0039
+baseline_MLP      0.6200  0.6004               NaN        NaN
+baseline_center   0.6152  0.5952               NaN        NaN
+no_GRL            0.6092  0.5898            0.5133     0.0041
+
+λ 扫描（Pareto 前沿）：
+         f1  donor_auroc    hsic
+lam                             
+0.0  0.6092       0.5133  0.0041
+0.2  0.6080       0.5362  0.0041
+1.0  0.6068       0.5086  0.0036
+
+用时 1160.4 s

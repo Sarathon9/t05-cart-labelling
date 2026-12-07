@@ -1,0 +1,9 @@
+scheme,fold,f1
+cell_random_5fold,0,0.7946708039491241
+cell_random_5fold,1,0.7840226137044738
+cell_random_5fold,2,0.795763227831776
+cell_random_5fold,3,0.8130187712995885
+cell_random_5fold,4,0.7937201208981192
+donor_leave_one_out,D1,0.7553809491096358
+donor_leave_one_out,D2,0.785979684988756
+donor_leave_one_out,D3,0.7974623399834893

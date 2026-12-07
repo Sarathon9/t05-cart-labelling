@@ -1,0 +1,57 @@
+{
+  "observed": [
+    {
+      "noise": 0.0,
+      "shift": "S0_same_donor",
+      "f1": 0.648814631252591,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.0,
+      "shift": "S1_cross_donor",
+      "f1": 0.6251697257893477,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.1,
+      "shift": "S0_same_donor",
+      "f1": 0.6404352632548649,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.1,
+      "shift": "S1_cross_donor",
+      "f1": 0.612079588508195,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.2,
+      "shift": "S0_same_donor",
+      "f1": 0.6302959392847783,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.2,
+      "shift": "S1_cross_donor",
+      "f1": 0.6074278188160357,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.3,
+      "shift": "S0_same_donor",
+      "f1": 0.6197714119350392,
+      "fail": 0.0
+    },
+    {
+      "noise": 0.3,
+      "shift": "S1_cross_donor",
+      "f1": 0.5974183625522868,
+      "fail": 1.0
+    }
+  ],
+  "min_f1": 0.5974183625522868,
+  "max_f1": 0.648814631252591,
+  "note": "仅 8 格可构造，逻辑曲面拟合的样本量不足以稳定估计；正式稿需补齐 S2–S5 后再拟合，本文件只给可观测的阈值区间。",
+  "first_fail_noise_S0_same_donor": null,
+  "first_fail_noise_S1_cross_donor": 0.3
+}
