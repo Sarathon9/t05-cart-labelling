@@ -481,7 +481,9 @@ def train_mlp(Xtr, ytr, Xte, seed=0, soft=None, weights=None, n_epoch=220,
             out = model(Xtr_t[idx])
             logp = torch.log_softmax(out, 1)
             if gce_q is not None:
-                loss = ((1 - logp.gather(1, target.argmax(1)[:, None]) ** gce_q) / gce_q).mean()
+                tgt = target[idx].argmax(1)
+                py = logp.gather(1, tgt[:, None]).exp()   # 正确类概率，不是 log 概率
+                loss = ((1 - py ** gce_q) / gce_q).mean()
             else:
                 loss = -(target[idx] * logp).sum(1)
                 if w is not None:

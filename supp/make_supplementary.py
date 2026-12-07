@@ -79,10 +79,43 @@ def s4_tau_grid() -> None:
     print(f"S4  rows={len(tau)}  in_band={list(inband['tau'])}")
 
 
+def s5_baselines() -> None:
+    df = pd.read_csv(os.path.join(RES, "e11_baselines.csv"))
+    piv = df.pivot_table(index=["repr", "method", "noise"], columns="fold", values="f1")
+    piv["mean"] = piv.mean(axis=1)
+    piv["min"] = piv.min(axis=1)
+    piv["max"] = piv.max(axis=1)
+    piv.round(4).to_csv(os.path.join(SUP, "Table_S5_baselines_per_fold.csv"), encoding="utf-8-sig")
+    print(f"S5  rows={len(piv)}  methods={df['method'].nunique()}  cells={len(df)}")
+
+
+def s6_external() -> None:
+    df = pd.read_csv(os.path.join(RES, "e12_external.csv"))
+    rows = []
+    for p, g in df.groupby("patient"):
+        rows.append({
+            "patient": p, "n_cells": len(g),
+            "frac_Eff": round(float((g.pred == 0).mean()), 4),
+            "frac_Ex": round(float((g.pred == 1).mean()), 4),
+            "frac_Mem": round(float((g.pred == 2).mean()), 4),
+            "mean_conf": round(float(g.conf.mean()), 4),
+            "indet_frac_model": round(float(g.indet.mean()), 4),
+            "agree_with_fused": round(float((g.pred == g.fused).mean()), 4),
+            "fused_indet_frac": round(float(g.fused_indet.mean()), 4),
+            "maha_median": round(float(g.maha.median()), 3),
+            "maha_p90": round(float(g.maha.quantile(0.9)), 3),
+        })
+    pd.DataFrame(rows).to_csv(
+        os.path.join(SUP, "Table_S6_external_transfer.csv"), index=False, encoding="utf-8-sig")
+    print(f"S6  patients={len(rows)}  cells={len(df)}")
+
+
 if __name__ == "__main__":
     os.makedirs(SUP, exist_ok=True)
     s1_per_fold_arms()
     s2_marker_panel()
     s3_audit_items()
     s4_tau_grid()
+    s5_baselines()
+    s6_external()
     print(f"done -> {SUP}")

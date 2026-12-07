@@ -2,14 +2,14 @@
 
 **Running head:** Label noise and reliability in CAR-T single-cell annotation
 
-**Authors:** [A1]^1^, [A2]^1^, [A3]^2^, [A4]^1,\*^
+**Authors:** [A1]^1^, [A2]^1^, [A3]^2^, [A4]^1,*^
 
-^1^ [Department, Institution, City, Postcode, China]
+^1^ [Department, Institution, City, Postcode, China]  
 ^2^ [Department, Institution, City, Postcode, China]
 
 \* Correspondence: [name], [email]
 
-**Manuscript type:** Research article (methods)
+**Manuscript type:** Research article (methods)  
 **Keywords:** CAR-T cell products; single-cell RNA sequencing; label noise; confident learning; model calibration; conformal prediction
 
 ---
@@ -20,13 +20,14 @@ Single-cell transcriptomics is now a standard readout for the composition of chi
 
 Using a public dataset of BCMA-directed APRIL-CAR products from three healthy donors (nine samples; 56,450 cells after quality control), we construct labels from three scoring views that read the same cells at different levels of abstraction, and show that their disagreement is structural rather than random. Pairwise Cohen's κ is 0.596 between the two protein-layer views but only 0.124 and 0.111 between either of them and the transcription-factor-activity view; all three views agree on just 32.1% of cells and 15.7% are formally indeterminate. Because the views differ in abstraction level and not only in accuracy, no single view can serve as ground truth, and the usual practice of maximising agreement with one of them is misdirected. A blinded two-annotator audit supports the label layer and bounds it: on the 552 audited product cells, inter-annotator κ is 0.666 (0.870 among cells on which both annotators commit), the fused label agrees with their consensus on 77.8% of those cells, and the two protein-layer views agree at 79.1% and 72.8% while the regulon view agrees at 42.2% — the disagreement is hierarchical, but the layers are not equally accurate against a human reader.
 
-Against this backdrop the framework behaves predictably where it should. Confident learning recovers an injected noise increment with a mean absolute error of 0.037, below the pre-specified tolerance of 0.05, with a slope of 0.73 and R² of 0.997; the attenuated slope is expected, because part of the injected error is invisible to an estimator that ranks cells by the model's own confidence. Pruning the lowest-confidence fifth of cells and retaining soft targets raises cross-donor macro-F1 by 0.010 (per donor −0.003, +0.018, +0.014), so the pre-specified target of +0.08 is not met. The gain saturates rather than growing with noise (+0.019, +0.018, +0.020 at 10, 20 and 30% injected noise), and a factorial decomposition shows why the headline number should not be read as denoising: the same gain is obtained by pruning a completely different set of cells whose error-removal rate is threefold lower, whereas either pruning or target-softening alone gives nothing. An antigen-stimulation anchor confirms the direction of the effect: removed effector cells are enriched for unstimulated cells relative to their baseline frequency (1.06×, one-sided p = 4.6 × 10⁻³), so pruning discards spurious activation rather than genuine signal. Temperature scaling reduces the expected calibration error from 0.152 to 0.022, and Mondrian (donor-stratified) conformal prediction attains 89.4% coverage at the 90% nominal level with a mean set size of 1.74 — an empirical transfer result, since the calibration donors and the test donor differ. The margin-based abstention rule that defines indeterminacy recovers only 20% of the cells both annotators called ambiguous (specificity 0.86), so algorithmic and human uncertainty are close to orthogonal.
+Against this backdrop the framework behaves predictably where it should. Confident learning recovers an injected noise increment with a mean absolute error of 0.037, below the pre-specified tolerance of 0.05, with a slope of 0.73 and R² of 0.997; the attenuated slope is expected, because part of the injected error is invisible to an estimator that ranks cells by the model's own confidence. Pruning the lowest-confidence fifth of cells and retaining soft targets raises cross-donor macro-F1 by 0.010 (per donor −0.003, +0.018, +0.014), so the pre-specified target of +0.08 is not met. The gain saturates rather than growing with noise (+0.019, +0.018, +0.020 at 10, 20 and 30% injected noise), and a factorial decomposition shows why the headline number should not be read as denoising: the same gain is obtained by pruning a completely different set of cells whose error-removal rate is threefold lower, whereas either pruning or target-softening alone gives nothing. An antigen-stimulation anchor confirms the direction of the effect: removed effector cells are enriched for unstimulated cells relative to their baseline frequency (1.06×, one-sided p = 4.6 × 10⁻³), so pruning discards spurious activation rather than genuine signal. Temperature scaling reduces the expected calibration error from 0.152 to 0.022, and Mondrian (donor-stratified) conformal prediction attains 89.4% coverage at the 90% nominal level with a mean set size of 1.74 — an empirical transfer result, since the calibration donors and the test donor differ. The margin-based abstention rule that defines indeterminacy recovers only 20% of the cells both annotators called ambiguous (specificity 0.86), so algorithmic and human uncertainty are close to orthogonal. Set against generalized cross-entropy, co-teaching and a Harmony-corrected representation under an identical backbone, the proposed arm is the only one that helps at every noise level; the alternatives are inert, mid-range only, or outright worse.
 
-Two results are negative and we report them as such. Donor identity is not a shortcut in this system: without any intervention, donor is barely identifiable from the representation (leave-one-donor-out AUROC 0.509–0.536), and an adversarial branch — with or without gradient reversal — leaves identifiability at chance while reducing macro-F1 from 0.632 to 0.607–0.609. A one-hot probe confirms the dissociation: supplying donor identity makes donors almost perfectly separable (0.998) yet changes cross-donor F1 by −0.0003. Domain-adversarial debiasing, a default in this literature, is therefore an intervention against a problem that is absent here, and its cost is real. Finally, distribution-shift detection reaches only AUROC 0.747 with the best score, below our pre-specified threshold of 0.80; we report the shortfall and its cause rather than substituting a proxy endpoint.
+Two results are negative and we report them as such. Donor identity is not a shortcut in this system: without any intervention, donor is barely identifiable from the representation (leave-one-donor-out AUROC 0.509–0.536), and an adversarial branch — with or without gradient reversal — leaves identifiability at chance while reducing macro-F1 from 0.632 to 0.607–0.609. A one-hot probe confirms the dissociation: supplying donor identity makes donors almost perfectly separable (0.998) yet changes cross-donor F1 by −0.0003. Domain-adversarial debiasing, a default in this literature, is therefore an intervention against a problem that is absent here, and its cost is real. Finally, distribution-shift detection reaches only AUROC 0.747 with the best score, below our pre-specified threshold of 0.80; we report the shortfall and its cause rather than substituting a proxy endpoint. A single-shot transfer to an independent product cohort (GSE290061) preserves label agreement with a training-free reference (68–76%) but not the reliability layer: the abstention rule flags fewer cells as indeterminate in the cohort where transfer is least trustworthy.
 
-The contribution is a measurement framework and an honest map of where it holds: labels in CAR-T product single-cell data carry irreducible ambiguity, that ambiguity is estimable and only weakly correctable, prediction reliability can be bounded with distribution-free guarantees, and at least one widely assumed confounder is not present. All limits of transferability — three healthy donors, one product, one target, no clinical outcome — are stated rather than engineered around.
+The contribution is a measurement framework and an honest map of where it holds: labels in CAR-T product single-cell data carry irreducible ambiguity, that ambiguity is estimable and only weakly correctable, prediction reliability can be bounded with distribution-free guarantees, and at least one widely assumed confounder is not present. All limits of transferability — three healthy donors, one product, one partly annotated external cohort, no clinical outcome — are stated rather than engineered around.
 
 ---
+
 
 ## 1. Introduction
 
@@ -58,18 +59,21 @@ Figure 1 lays these four contributions out as one pipeline and, separately, the 
 
 The data comprise nine 10x Genomics 3′ libraries from three healthy donors: leukapheresis material, the BCMA-directed APRIL-CAR product before antigen stimulation, and the same product after antigen-specific stimulation (Table 1). The raw matrices contain 57,612 cells and 32,739 genes and, critically, no labels of any kind. Unified quality control — 200–5,000 genes per cell, mitochondrial fraction below 15%, genes detected in at least three cells, and per-sample doublet detection with Scrublet [Wolock 2019] — retains 56,450 cells (98.0%) and 20,292 genes (Fig. 2a). The count is within 0.1% of the 57,676 reported for the original study; the residual difference is attributable to a slightly more permissive low-expression filter in that report.
 
-**Table 1 | Sample composition and cell-state distribution after quality control.**
+|             |                                                                           |
+| ----------- | ------------------------------------------------------------------------- |
+| \*\*Table 1 | Sample composition and cell-state distribution after quality control.\*\* |
 
-| Compartment | Donors | Cells | T-cell fraction | Principal non-T content |
-|---|---|---|---|---|
-| Leukapheresis (starting material) | 3 | 17,026 | 62.5% | B cells 17.1%, NK 3.8%, monocytes 1.3% |
-| CAR-T product, unstimulated | 3 | 18,273 | 99.6% | trace NK and B cells |
-| CAR-T product, antigen-stimulated | 3 | 21,151 | 99.7% | trace other cells |
-| Total | 3 | 56,450 | 88.4% | — |
+| Compartment                       | Donors | Cells  | T-cell fraction | Principal non-T content                |
+| --------------------------------- | ------ | ------ | --------------- | -------------------------------------- |
+| Leukapheresis (starting material) | 3      | 17,026 | 62.5%           | B cells 17.1%, NK 3.8%, monocytes 1.3% |
+| CAR-T product, unstimulated       | 3      | 18,273 | 99.6%           | trace NK and B cells                   |
+| CAR-T product, antigen-stimulated | 3      | 21,151 | 99.7%           | trace other cells                      |
+| Total                             | 3      | 56,450 | 88.4%           | —                                      |
 
 Two properties of this dataset shape everything that follows. It is a product-side dataset: after manufacture the populations are almost purely T cells, so the annotation task is a three-way problem within T cells rather than a broad lineage assignment, and the usual crutch of a handful of unambiguous lineages is unavailable. And it is a healthy-donor dataset: T cells from healthy donors are less differentiated and less exhausted than those from heavily pretreated patients, which will matter when we interpret the magnitude of the cleaning gain (Section 3.1).
 
 The analytical target is the 39,424 product cells; leukapheresis material is retained only as an external reference for the antigen anchor. All performance figures below are cross-donor, obtained by leave-one-donor-out training over three folds.
+
 
 ### 2.2 Disagreement between label views is structural, not sloppy
 
@@ -99,16 +103,18 @@ We therefore recast the endpoint. Let the estimator's output at injected noise r
 
 The sub-unity slope is informative rather than a defect. Confident learning ranks cells by the model's own confidence, whereas our injected noise resamples labels through a fixed confusion matrix that is independent of that ranking; errors landing on cells the model already finds ambiguous are partly absorbed into the baseline, and only the remainder appears as an increment. A slope near 0.73 is what this mechanism predicts. The practical reading is that the estimator is a reliable *relative* instrument — it will order two datasets correctly and track a change in noise — but not an absolute one, and we report it accordingly.
 
-**Table 2 | Pre-specified targets and observed results.**
+|             |                                                 |
+| ----------- | ----------------------------------------------- |
+| \*\*Table 2 | Pre-specified targets and observed results.\*\* |
 
-| Module | Endpoint | Pre-specified target | Observed | Verdict |
-|---|---|---|---|---|
-| Noise estimation | Incremental MAE | ≤ 0.05 | 0.037 | Met |
-| Confident pruning | Δ macro-F1 (cross-donor) | +0.08 | +0.010 (folds −0.003 to +0.018) | Not met |
-| Calibration | Expected calibration error | Significant reduction | 0.152 → 0.022 | Met |
-| Conformal prediction | Coverage at 90% nominal | 90% | 89.4% (deviation −0.6%) | Met |
-| Distribution shift | OOD AUROC | ≥ 0.80 | 0.747 (Mahalanobis) | Not met |
-| Donor decoupling | Reduction in donor identifiability | Significant | Unchanged, 0.509–0.536 (chance) | Null |
+| Module               | Endpoint                           | Pre-specified target  | Observed                        | Verdict |
+| -------------------- | ---------------------------------- | --------------------- | ------------------------------- | ------- |
+| Noise estimation     | Incremental MAE                    | ≤ 0.05                | 0.037                           | Met     |
+| Confident pruning    | Δ macro-F1 (cross-donor)           | +0.08                 | +0.010 (folds −0.003 to +0.018) | Not met |
+| Calibration          | Expected calibration error         | Significant reduction | 0.152 → 0.022                   | Met     |
+| Conformal prediction | Coverage at 90% nominal            | 90%                   | 89.4% (deviation −0.6%)         | Met     |
+| Distribution shift   | OOD AUROC                          | ≥ 0.80                | 0.747 (Mahalanobis)             | Not met |
+| Donor decoupling     | Reduction in donor identifiability | Significant           | Unchanged, 0.509–0.536 (chance) | Null    |
 
 ### 2.4 Pruning helps, modestly, but not by removing errors
 
@@ -126,7 +132,25 @@ The third observation is that pruning must not be allowed to delete signal, and 
 
 A stricter version of the same test asks where the removed cells come from. Among removed effector cells, 42.3% are unstimulated, against a baseline of 40.0% among all effector cells — an enrichment of 1.06× (one-sided binomial p = 4.6 × 10⁻³; Fig. 3e). The effect is small in magnitude and we do not oversell it: pruning preferentially discards cells whose activation signature is not corroborated by the stimulation context, which is precisely the population a threshold-based annotator would also hesitate over. The direction is right and the size is modest, which is what one expects of a rule that removes doubtful cells without being the source of the gain.
 
-### 2.5 Donor confounding is absent, and removing it costs accuracy
+### 2.5 Comparison with state-of-the-art label handling and representation
+
+A gain of two points is only interpretable against the methods a reviewer would have used instead, so we repeated the cross-donor experiment with four external approaches, holding the data, the leave-one-donor-out folds, the noise seeds, the feature dimension and the 256-128-64 classifier fixed, and varying only the component under test (Table 3). At the label level we compared generalized cross-entropy (GCE, q = 0.7) and co-teaching (two networks, each selecting the 80% lowest-loss cells per batch to teach the other, with ten warm-up epochs) against our confidence-pruned, softened arm. At the representation level we replaced the 50-dimensional PCA with a Harmony embedding of the same rank, corrected on donor. Every method shares the same backbone, so any difference is attributable to the label rule or the embedding.
+
+**Table 3 | Comparison with state-of-the-art label handling and representation.** Macro-F1 is the three-fold cross-donor mean; each column is an injected-noise level. Harmony was run at two levels only to bound CPU cost; n.a. marks the levels not run.
+
+| Method | 0% | 10% | 20% | 30% |
+|---|---|---|---|---|
+| PCA + hard labels (reference) | 0.620 | 0.609 | 0.598 | 0.583 |
+| PCA + GCE (q = 0.7) | 0.623 | 0.612 | 0.601 | 0.580 |
+| PCA + co-teaching | 0.622 | 0.626 | 0.613 | 0.585 |
+| PCA + confidence pruning + softening (ours) | **0.629** | **0.628** | **0.616** | **0.603** |
+| Harmony + hard labels | 0.603 | n.a. | 0.588 | n.a. |
+
+Three findings follow. First, GCE is almost inert here: it moves macro-F1 by +0.003 at 0, 10 and 20% noise and turns negative at 30% (−0.004). GCE's robustness is derived for symmetric or uniform label noise under a convex loss; our injection is asymmetric and, more importantly, concentrated along the effector–exhausted axis that the classifier finds hardest, so the loss clipping it performs does not isolate the corrupted cells. Second, co-teaching helps in the middle of the range (+0.017 at 10%, +0.015 at 20%) but returns to baseline at both ends (+0.002 at 0%, +0.001 at 30%). Its cross-selection assumes that the cells both networks agree on are the clean ones, an assumption that has nothing to act on when there is no injected noise and that fails when the noise is dense enough to be memorised by both networks. Third, our arm is the only one that improves at every level (+0.010, +0.019, +0.018, +0.019), which is the saturation signature described above rather than a dose–response.
+
+The representation comparison is the more informative negative result. Harmony-corrected features lose 1.7 points at zero noise and 1.0 point at 20% relative to PCA. This is what Section 2.6 predicts: donor identity is not linearly recoverable from these features (probe AUROC 0.513), so there is little batch structure for Harmony to remove, and the correction mainly rotates the embedding away from the state axis. A stronger representation is not automatically a better one, and where donor confounding is absent, batch correction is a cost without a benefit.
+
+### 2.6 Donor confounding is absent, and removing it costs accuracy
 
 The received view is that pooled multi-donor single-cell data teach classifiers donor identity instead of cell state, and that an adversarial branch is needed to strip it out. We tested the premise before accepting the remedy. Training on two donors and testing on the third, a probe trained to predict donor from the learned representation achieves AUROC 0.509–0.536 across folds, mean 0.513 — chance (Fig. 4a, inset). Donor identity is not linearly readable from these features in the first place.
 
@@ -136,7 +160,7 @@ The decisive test is a one-hot probe. If the model can represent donor identity 
 
 We are careful about what this licenses. It is a negative result on three donors of one product, and the mechanism that protects against confounding here is probably mundane: after manufacture the populations are 99.6% T cells, so the between-donor variance that remains is largely state variance, and donor-specific technical structure has been absorbed by the per-sample quality control and by feature selection on highly variable genes. In datasets with mixed lineages, or with donors of very different clinical histories, the shortcut may well exist. What we can say is that the default remedy should not be applied before the premise is tested, because the remedy has a measurable cost and, here, no measurable benefit.
 
-### 2.6 Prediction reliability can be bounded
+### 2.7 Prediction reliability can be bounded
 
 Three instruments, one purpose: to state, per cell, how much the prediction should be trusted, and to convert that statement into an operational rule.
 
@@ -148,13 +172,19 @@ The interpretation of that number needs care, because it is the one place where 
 
 Variance decomposition is the third. Fitting a hierarchical model with a donor random effect on the logit scale gives σ_u = 0.583 and a variance partition coefficient of 9.7% (95% credible interval 3.8–20.6%; Fig. 5c). Donor identity accounts for roughly a tenth of predictive variance — small enough to explain why the adversarial intervention had nothing to remove, and large enough to justify never pooling donors without holding one out at evaluation. The interval is wide because three donors cannot pin a variance component down, and we report the interval rather than the point estimate alone for that reason.
 
-### 2.7 Where the boundary lies
+### 2.8 Where the boundary lies
 
 The final step converts these instruments into a statement about the conditions under which the pipeline can be used. We built a two-dimensional stress grid over injected noise (0–30%) and distribution shift, but only two shift levels are constructable in this dataset: S0, same donor, and S1, cross-donor. Cross-GEO, cross-product, cross-platform, and cross-species levels (S2–S5) are marked not available rather than approximated by a proxy — a substitution that would have produced a smoother figure and a less true paper.
 
 Within the constructable region, macro-F1 declines from 0.649 to 0.620 under S0 and from 0.625 to 0.597 under S1 as noise rises from 0% to 30% (Fig. 6a). The risk–coverage area rises correspondingly, from 0.157 to 0.215 (S0) and from 0.165 to 0.226 (S1), and F1 at 60% coverage falls from 0.729 to 0.689 and 0.706 to 0.664 (Fig. 6b). Of the eight cells in the grid, exactly one exceeds our failure criterion — cross-donor at 30% noise — which places the operational boundary at roughly a quarter of labels wrong before the pipeline should be trusted for a new donor.
 
-Distribution-shift detection is the weakest link and we report it as such (Fig. 6c). Mahalanobis distance on the penultimate layer reaches AUROC 0.653, 0.811, and 0.776 across the three folds (mean 0.747); maximum softmax probability and the energy score behave almost identically to each other and oscillate between 0.41 and 0.61, i.e. at or below chance on some folds; k-nearest-neighbour distance lies between, 0.50–0.67. Against a pre-specified threshold of 0.80, only Mahalanobis comes close, and its variance across folds is large. We interpret this honestly: with three donors, a held-out donor is a *mild* shift, and mild shifts are the hardest case for a detector — a score can only flag what it has been taught to consider unusual, and a donor drawn from the same distribution supplies few unusual cells. The low AUROC is a property of the experimental design as much as of the detectors, and a genuine test requires the external cohorts described in Section 4.
+Distribution-shift detection is the weakest link and we report it as such (Fig. 6c). Mahalanobis distance on the penultimate layer reaches AUROC 0.653, 0.811, and 0.776 across the three folds (mean 0.747); maximum softmax probability and the energy score behave almost identically to each other and oscillate between 0.41 and 0.61, i.e. at or below chance on some folds; k-nearest-neighbour distance lies between, 0.50–0.67. Against a pre-specified threshold of 0.80, only Mahalanobis comes close, and its variance across folds is large. We interpret this honestly: with three donors, a held-out donor is a *mild* shift, and mild shifts are the hardest case for a detector — a score can only flag what it has been taught to consider unusual, and a donor drawn from the same distribution supplies few unusual cells. The low AUROC is a property of the experimental design as much as of the detectors, and a genuine test requires a cohort from outside the discovery data, which we analyse next.
+
+**An independent cohort.** To test the boundary outside the discovery data, we transferred the frozen pipeline to GSE290061, an independent BCMA CAR-T study of three patients with infusion-product, bone-marrow and peripheral-blood libraries. The three infusion-product samples (32,074 cells after the same quality control) were processed without retraining: the 1,390 discovery highly variable genes present in the cohort were standardised with the discovery mean and variance, projected onto the discovery PCA axes, and classified by a network trained on all discovery product cells.
+
+Two things happen, and only one is reassuring. Transferred predictions agree with the training-free three-view labels on 68–76% of cells per patient, in the same range as the human-consensus agreement of the discovery labels (77.8%), so the label construct travels. The predicted composition, however, does not: exhausted cells fall to 1.2–2.6%, against 19.3% in the discovery products, with effector and memory cells absorbing the difference. Some of this is biology — infusion products are less exhausted than post-infusion peripheral blood — but a seven- to sixteen-fold drop is larger than the discovery-cohort contrast supports, and we read it as a shift in the decision boundary rather than as a finding about the product.
+
+The more consequential observation concerns the reliability layer. On external cells the model is *more* confident than at home: the fraction flagged indeterminate by the margin rule falls from 15.7% to 3.5–5.5%, and mean confidence rises to 0.74–0.80. A margin rule calibrated on the discovery donors therefore does not transfer as an alarm; it becomes quieter exactly where the predictions are least trustworthy. Mahalanobis distance does flag the cohort — external-cell medians of 8.7–12.2 lie between the 90th and 99th percentiles of the internal distribution (6.5 median, 8.9 and 12.9 at the 90th and 99th) — but a distance score is a cohort-level flag, not a per-cell abstention rule. The practical lesson is the one the stress grid implied and this cohort confirms: the abstention threshold is a property of the training distribution and must be recalibrated on the target cohort before the alarm is trusted. We report the transfer as a reliability check that partly fails, not as external validation of accuracy; GSE290061 provides no per-cell three-state gold standard, so accuracy cannot be measured here.
 
 ---
 
@@ -170,6 +200,10 @@ The audit also separates two uncertainties that the framework had treated as one
 
 The interpretation of the cleaning gain deserves the emphasis, because it is the part of the framework that changes how such gains should be reported. A pruning gain is normally read as a measure of how much label error the training set carried and how much of it the rule removed. Our factorial makes that reading unavailable. Two pruning rules that agree on only a quarter of the cells they discard, and whose error-removal rates differ threefold, produce the same cross-donor gain; and either pruning or target-softening alone produces none. What the pair does is regularise: a fraction of the training set is set aside, and the remainder is fitted to a softened version of its own out-of-fold posterior. The size of the gain — about two points — is insensitive to which cells are removed and saturates once injected noise exceeds the corpus's natural disagreement, which is what a capacity- or budget-limited effect looks like, not what an error-removal effect looks like. We therefore report the endpoint as a bounded positive effect with an identified mechanism that is not the one we pre-specified. For a laboratory deploying this pipeline on patient-derived products, the honest expectation is a gain of roughly the same size as here, not a larger one; the larger gains would require relaxing the pruning budget, which we did not test and which the data cannot license.
 
+Two comparisons in Section 2.5 discipline how the gain should be described. Against GCE and co-teaching — the two label-noise methods a reviewer is most likely to propose — our arm is the only one that helps at every noise level: GCE is essentially inert, and co-teaching is a mid-range effect that vanishes at both ends. Against a Harmony embedding, ours is not merely better but cheaper, because the corrected representation loses one to two points where there is no donor structure to remove and the correction only displaces the state axis. We do not claim that confidence pruning is a better noise-robust learner in general; we claim that in this system, where the noise is asymmetric and the donors are not confounded, the alternatives either do nothing or cost accuracy.
+
+A framework built on three donors also has to be tested outside them, and the external cohort is where the claims are weakest. The label construct transfers: agreement with a training-free reference in the target cohort (68–76%) matches the human-consensus agreement at home. Two other things do not. The predicted composition shifts sharply toward effector and memory at the expense of exhaustion, which we attribute to a moved decision boundary rather than to the external biology alone. And the abstention rule fails in the direction that matters, flagging fewer cells as indeterminate in the cohort where predictions are least trustworthy, so a margin calibrated on the discovery donors is not a portable alarm. The distance-based score detects the shift at cohort level, but per-cell abstention needs recalibration on the target data. The boundary in Section 2.8 is therefore a boundary for the training distribution; a deployment on a new manufacturing process must re-derive it.
+
 The negative result on donor confounding is the one we expect to be contested, so we state its scope precisely. We do not claim that adversarial domain adaptation is useless in single-cell analysis; we claim that in this dataset the premise fails, because donor is not identifiable at above-chance accuracy before any intervention, and because supplying donor identity explicitly does not help. When a premise fails, the intervention's cost becomes the only measurable effect, and here that cost is about two macro-F1 points. The general lesson is procedural: test the shortcut before removing it. A one-hot probe costs minutes; an adversarial branch costs capacity, hyperparameters, and — as our λ = 0 control shows — accuracy even when the gradient is not reversed.
 
 ### 3.1 Limitations
@@ -180,7 +214,7 @@ Five limits bound what these results can support, and we state them in order of 
 
 *Three donors are three folds.* Cross-donor evaluation is leave-one-donor-out with n = 3, which supports a methodological claim and not a population-level inference. We therefore report every donor-level result individually rather than as a mean with a standard error, and the credible interval on the variance partition coefficient (3.8–20.6%) is a direct expression of this limit.
 
-*One product, one target.* The data contain BCMA-directed APRIL-CAR only. Cross-product comparison is not possible, and we mark those cells of the stress grid as unavailable rather than filling them with a surrogate.
+*One product, one target, one partly untested external cohort.* The discovery data contain BCMA-directed APRIL-CAR only, and cross-product comparison is not possible; those cells of the stress grid are marked unavailable rather than filled with a surrogate. The external cohort (GSE290061) is a different study of the same product class, which lets us test transfer but not generalisation across products, platforms or species. It also supplies no per-cell three-state annotation, so the transfer can be scored for agreement with a training-free reference and for calibration behaviour, but not for accuracy; and its three infusion-product samples come from patients rather than healthy donors, so the composition shift we observe confounds a moved decision boundary with a genuine biological difference.
 
 *The audit is small and its reference is not independent.* Two annotators labelled 800 unique cells, 552 of them from the product compartments. Because both readers worked from the same 18 marker genes that the protein-layer views score, their consensus cannot adjudicate between a marker-based and a regulatory operationalisation of cell state: the audit establishes agreement with a careful marker-based reading, not correctness. It is also a single pair, so the κ we report carries annotator-specific variance that a second pair would not reproduce, and the 129 product-cell disagreements between them were not adjudicated by a third reader — we therefore report agreement, never truth. What the audit licenses is narrower than what it would be convenient to claim: the labels are as good as a competent marker-based annotator's judgement on the cells that annotator is willing to call, and the abstention rule does not track that annotator's hesitation.
 
@@ -202,7 +236,7 @@ Two of the three views read a 32-gene marker panel and differ in the summary sta
 
 W1 is the mean z-score of the panel genes per state, the operational definition used in signature-scoring workflows. W2 is the mean binary detection rate of the same genes, `mean(1[x>0])` per state, which is insensitive to the magnitude of a few high-count genes and therefore more stable under dropout. W3 uses transcription-factor activity: regulon activities were inferred on the log-normalized matrix with univariate linear models against the CollecTRI human network [Müller-Dott 2023] as implemented in decoupleR [Badia-i-Mompel 2022], then averaged over the factors assigned to each state (effector: IRF1, JUN, JUNB, FOS, FOSB, NFKB1, REL, STAT1, STAT4, ATF3, EGR1, MYC; exhaustion: TOX, PRDM1, TBX21, IRF4, BATF, ID2, NR4A1, NR4A2; memory: TCF7, LEF1, FOXO1, ID3, KLF2, BACH2, MYB, ETS1), with per-factor z-scoring before averaging.
 
-Each view's three state scores were scaled by their standard deviation and passed through a softmax to give a posterior. The three posteriors were averaged with equal weights, renormalized, and the maximum-a-posteriori state taken as the label; the margin between the top two fused probabilities defines indeterminacy at τ = 0.05. The τ grid (0.05–0.60) was computed before any downstream experiment and is reported in full (Fig. 2e) so that the threshold can be audited.
+Each view's three state scores were scaled by their standard deviation and passed through a softmax to give a posterior. The three posteriors were averaged with equal weights, renormalized, and the maximu m-a-posteriori state taken as the label; the margin between the top two fused probabilities defines indeterminacy at τ = 0.05. The τ grid (0.05–0.60) was computed before any downstream experiment and is reported in full (Fig. 2e) so that the threshold can be audited.
 
 We emphasise that W1 and W2 share a gene panel and differ only in the summary statistic, whereas W3 reads a different molecular layer. This is a two-layer, three-view design, not three independent sources of evidence, and the κ values must be read accordingly.
 
@@ -220,6 +254,8 @@ Two diagnostics were computed for every arm, both available because the ground-t
 
 The anchor uses the paired stimulated and unstimulated products from each donor. For each donor we computed the difference in effector fraction between conditions (ΔEff) before and after pruning, and tested whether removed effector cells were enriched for unstimulated origin relative to the baseline unstimulated fraction among all effector cells, by a one-sided binomial test.
 
+**External comparators.** Generalized cross-entropy (GCE) used the same backbone with the GCE loss (1 − p_y^q)/q at q = 0.7 in place of cross-entropy. Co-teaching used two independently initialised copies of the backbone; for the first ten epochs each was trained on all cells with the standard loss, and thereafter each network selected, within every batch, the 80% of cells with the lowest cross-entropy under its own predictions to update the other, roles then reversed. Harmony correction was applied with harmonypy 0.2.0 to the 50-dimensional PCA embedding, with donor as the batch key and 20 clustering iterations, followed by re-standardisation to unit variance per dimension; harmonypy provides no out-of-sample transform, so the correction is transductive over all product cells and is reported as such. All comparators reused the same folds, injected label vectors, feature dimension, batch size and 100-epoch budget, so that only the label rule or the embedding differs.
+
 ### 4.5 Donor decoupling
 
 A gradient-reversal layer [Ganin 2016] was inserted between the penultimate layer and a donor classifier, with reversal strengths λ ∈ {0, 0.2, 1.0}; λ = 0 is the critical control, since it retains the branch and its capacity cost while removing the reversal. Residual donor information was measured by HSIC [Gretton 2005] between the representation and donor labels, and donor identifiability by a logistic probe trained on the representation and evaluated on the held-out donor (AUROC). The one-hot probe supplied donor identity as an additional input feature and compared cross-donor F1 with and without it.
@@ -236,13 +272,15 @@ The variance partition coefficient comes from a hierarchical model on the logit 
 
 The grid crosses four injected-noise levels with two shift levels — S0 (same donor) and S1 (cross-donor) — giving eight constructable cells; S2–S5 (cross-GEO, cross-product, cross-platform, cross-species) are reported as unavailable. For each cell we recorded macro-F1, four shift scores (maximum softmax probability, energy, Mahalanobis distance on the penultimate layer, and k-nearest-neighbour distance), the risk–coverage area (AURC), and F1 at 60% coverage. The failure criterion was macro-F1 below 0.60.
 
+**External cohort transfer.** GSE290061 comprises eleven 10x libraries from three patients — infusion product, bone-marrow aspirate, and peripheral blood at one or three months — of which the three infusion-product libraries were used (40,724 cells before quality control). Cells were filtered with the same gene and mitochondrial thresholds but without doublet removal, because the external study does not supply the per-sample structure needed to run Scrublet comparably, then normalised to 10⁴ counts and log-transformed. Of the 2,000 discovery highly variable genes, 1,390 were present and were retained in the discovery order, standardised with the discovery mean and standard deviation, clipped at ±10, and projected onto the discovery PCA components. The deployment classifier was trained once on all 31,539 confidence-cleaned discovery product cells and applied without any external label. The three-view scores were recomputed on the external cells from the same gene panel and the same CollecTRI network, giving a training-free internal reference; agreement between transferred predictions and the fused external labels, the indeterminate fraction under the same margin rule, and Mahalanobis distance to the discovery latent distribution were recorded per patient. Because GSE290061 provides no per-cell three-state annotation, this analysis measures transfer reliability, not accuracy.
+
 ### 4.8 Pre-specification and gating
 
 Every endpoint in Table 2 was assigned a target value before the corresponding experiment was run, and the target was not revised afterwards. Endpoints that missed their target are reported as misses with the observed value, and no endpoint was replaced by a proxy. Statistical uncertainty is expressed as per-fold values for all donor-level quantities and as credible intervals for the variance components. With three donors we do not report bootstrap confidence intervals for performance differences: the resampling distribution of three clusters is dominated by the identity of the clusters, and the interval would be narrower than the uncertainty it purports to represent. Ranges across folds are given instead, and every fold is listed in the supplementary tables.
 
 ### 4.9 Reproducibility
 
-All analyses are scripted in Python (Scanpy, PyTorch, decoupleR, NumPyro) and organised as sequential stages corresponding to Sections 2.1–2.7, each writing results to a versioned results directory from which every figure and table is generated. Figures are produced by a single script reading those result files, so that no number in a figure or caption is typed by hand. Model weights are not archived; the pipeline is deterministic given the seeds recorded in the scripts, and reproduction proceeds by re-running the stages in order. One exception to determinism is stated rather than hidden: the out-of-fold posteriors that feed the pruning rule vary slightly between runs because the nested cross-validation inside the noise estimator is sensitive to numerical reduction order, which moves the per-donor cleaning gain by up to 0.005 and leaves the sign of the first fold undetermined; the results files contain both runs.
+All analyses are scripted in Python (Scanpy, PyTorch, decoupleR, NumPyro) and organised as sequential stages corresponding to Sections 2.1–2.8, each writing results to a versioned results directory from which every figure and table is generated. Figures are produced by a single script reading those result files, so that no number in a figure or caption is typed by hand. Model weights are not archived; the pipeline is deterministic given the seeds recorded in the scripts, and reproduction proceeds by re-running the stages in order. One exception to determinism is stated rather than hidden: the out-of-fold posteriors that feed the pruning rule vary slightly between runs because the nested cross-validation inside the noise estimator is sensitive to numerical reduction order, which moves the per-donor cleaning gain by up to 0.005 and leaves the sign of the first fold undetermined; the results files contain both runs.
 
 ### 4.10 Human audit
 
@@ -254,7 +292,7 @@ Agreement was computed on the 800 unique cells; the 40 repeats contribute only t
 
 ## Data and code availability
 
-The dataset is public under NCBI GEO accession GSE145809. Analysis code, the pre-specified targets (`protocol/`), the frozen data splits, and the per-fold result files that generated every figure are available at [repository URL to be inserted]. The splits are published as cell-level indices rather than as a processed matrix, so that any reader who downloads the same GEO series can reconstruct the exact training and test sets without transferring 1.8 GB; the cell-level five-fold index that produced the leakage contrast is included alongside, explicitly labelled as a counter-example rather than as a usable evaluation scheme. Supplementary Tables S1–S4 give the per-fold values for every training arm, the 32-gene panel, the full audit item list with both annotators' labels, and the τ grid.
+The dataset is public under NCBI GEO accession GSE145809, and the external cohort under GSE290061 (eleven libraries from three patients; the three infusion-product libraries were used, 40,724 cells before quality control). Analysis code, the pre-specified targets (`protocol/`), the frozen data splits, and the per-fold result files that generated every figure are available at [repository URL to be inserted]. The splits are published as cell-level indices rather than as a processed matrix, so that any reader who downloads the same GEO series can reconstruct the exact training and test sets without transferring 1.8 GB; the cell-level five-fold index that produced the leakage contrast is included alongside, explicitly labelled as a counter-example rather than as a usable evaluation scheme. Supplementary Tables S1–S4 give the per-fold values for every training arm, the 32-gene panel, the full audit item list with both annotators' labels, and the τ grid. The comparator and transfer results are in `exp/e11_baselines.csv`, `e11_summary.json`, `e12_external.csv` and `e12_summary.json`.
 
 ## Author contributions
 
@@ -290,11 +328,13 @@ The authors declare no competing interests.
 18. Sade-Feldman M, et al. Defining T cell states associated with response to checkpoint immunotherapy in melanoma. *Cell* (2018).
 
 ---
+
 ---
+
 
 # — Author notes (delete before submission) —
 
-**Status.** Full first draft of Sections 1–4, written against the result files in `exp/results/`. Every number traces to a file: κ → `e02_kappa.csv`; noise → `e03_calib.json`; pruning factorial → `e03d_arms.csv`, `e03d_diag.csv`, `e03d_summary.json`; anchor → `e04_anchor.csv`, `e04_summary.json`; donor → `e05_summary.json`, `e05b_summary.json`; calibration/conformal → `e06_summary.json`, `e06b_calibration.csv`; grid → `e07_rule.json`, `e07_ood.csv`, `e07_riskcov.csv`; leakage → `e04_leakage.csv`; human audit → `audit/a3_fair.py` output, recomputed on the 800 unique cells (`a3_agreement.py` reports 840-cell values that include the 40 repeats and are no longer quoted).
+**Status.** Full first draft of Sections 1–4, written against the result files in `exp/results/`. Every number traces to a file: κ → `e02_kappa.csv`; noise → `e03_calib.json`; pruning factorial → `e03d_arms.csv`, `e03d_diag.csv`, `e03d_summary.json`; anchor → `e04_anchor.csv`, `e04_summary.json`; donor → `e05_summary.json`, `e05b_summary.json`; calibration/conformal → `e06_summary.json`, `e06b_calibration.csv`; grid → `e07_rule.json`, `e07_ood.csv`, `e07_riskcov.csv`; leakage → `e04_leakage.csv`; human audit → `audit/a3_fair.py` output, recomputed on the 800 unique cells (`a3_agreement.py` reports 840-cell values that include the 40 repeats and are no longer quoted); baselines → `e11_baselines.csv`, `e11_summary.json`; external transfer → `e12_external.csv`, `e12_summary.json`.
 
 **Corrections made to the Chinese draft and its figures (both were factually wrong).**
 
@@ -306,6 +346,7 @@ The authors declare no competing interests.
 6. **Audit scope.** The 840-cell audit was drawn from all 56,450 cells, of which 552 unique cells are product-side. Numbers are reported on product cells as primary (κ 0.666) with the full sample as a sensitivity check (κ 0.708); reporting only the corpus-wide value would describe a population the labels are not used on. Inter-annotator statistics exclude the 40 repeats.
 
 **Wording and number checks.**
+
 - The pruning gain is described as saturating, not as a rising dose-response; the old "rises overall, small dip at 10%" wording is superseded.
 - The 0.1% difference is RAW 57,612 vs the paper's 57,676; the QC loss is 2.1%. Two different quantities, kept apart.
 - MAE 0.037 is the *incremental* MAE. The 0.281 baseline is real three-view disagreement, not error; the text says so explicitly to pre-empt a reviewer computing 0.24 and calling it a miss.
@@ -316,15 +357,17 @@ The authors declare no competing interests.
 - `e03_f1.csv` must not be read by any script: its `cleaned` arm is the superseded implementation. Use `e03d_arms.csv`.
 
 **Still to add before submission.**
+
 1. ~~Fig. 1 (framework schematic)~~ — drawn 2026-12-07 (`figs/en/Fig1_framework.*`, caption in `CAPTIONS.md`, referenced at the end of Section 1). Every number inside it is read from the result files at render time.
-2. Strong baselines: scVI and Harmony at the feature level, co-teaching and GCE at the label level (Section 1 cites them; the Results must answer them).
-3. External cohort (GSE290061, three IP samples) for a single transfer panel without retraining.
+2. ~~Strong baselines~~ — run 2026-12-07 as `exp/e11_baselines.py`: GCE (q = 0.7), co-teaching (two nets, 80% keep, 10 warm-up epochs) and a Harmony-corrected 50-d PCA, all under the identical backbone and folds (`e11_baselines.csv`, `e11_summary.json`, Table 3). **scVI was not run**: `scvi-tools` is not installed in `t05` and a CPU-only fit over 39,424 cells was judged too costly for the marginal information, since Harmony already supplies the representation-level comparator. State this in the cover letter if a reviewer asks; do not claim scVI.
+3. ~~External cohort~~ — run 2026-12-07 as `exp/e12_external_transfer.py`: GSE290061 downloaded (`src/fetch_gse290061.py`), built (`src/build_gse290061.py`), frozen pipeline applied without retraining to 32,074 infusion-product cells (`e12_external.csv`, `e12_summary.json`, §2.8). Agreement 68–76%, indeterminate fraction falls to 3.5–5.5%, Mahalanobis medians 8.7–12.2. Limitations updated to say it is agreement, not accuracy.
 4. Reference verification; repository URL; author list; word count and figure/table callout audit.
 5. ~~Supplementary tables~~ — `supp/` built 2026-12-07 (S1 per-fold arms, S2 marker panel, S3 audit item list, S4 τ grid), each from `supp/make_supplementary.py`; Data & code availability now names them and §4.8's promise is satisfied.
 6. Disclose annotator identity. Methods 4.10 says the two annotators were blinded to labels and model output; it does not say whether either is an author. Decide and state it in the limitations — reviewers of label-audit papers ask this, and an undisclosed author-annotator is the kind of thing that turns a minor weakness into a credibility problem.
 7. ~~Optional but cheap: an audit figure~~ — drawn 2026-12-07 (`figs/en/Fig7_human_audit.*`), referenced at three points in §2.2.
 
 **Done 2026-12-07 (do not redo).**
+
 - `protocol/` written: `01_prespecified_targets.md`, `02_threshold_selection.md`, `03_deviation_log.md` (D-01…D-15), plus a README that states plainly that these are reconstructions, not timestamped pre-registration.
 - `src/make_splits.py` + `data/splits/` frozen: LOO-donor index, cell-level 5-fold reference (labelled as the leakage counter-example), `manifest.json` with sha256.
 - Initial git commit (`28846be`, then `91facd7` untracking TIFFs).

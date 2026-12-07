@@ -10,6 +10,8 @@ change them in one place only (the manuscript) and leave these filenames alone.
 | `Table_S2_marker_panel.csv` | the 32 genes, one per row, with the state they score | `src/dccar.py: MARKERS` | §4.2, Fig. 2b |
 | `Table_S3_audit_items.csv` | all 840 audited items: cell id, vote layer, compartment, fused label, margin, both annotators' labels, whether they agree, whether both declined | `audit/a3_key.csv` + `A3_A.csv` + `A3_B.csv` + `a3_map_B.csv` | §2.2, §4.10 |
 | `Table_S4_tau_grid.csv` | indeterminate fraction and determinate-class composition at τ = 0.05 … 0.60 | `exp/results/e02_tau.csv` | §2.2, Fig. 2e, §02 of the protocol |
+| `Table_S5_baselines_per_fold.csv` | macro-F1 for each comparator (GCE, co-teaching, Harmony) × noise level × held-out donor, with mean / min / max | `exp/results/e11_baselines.csv` | §2.5, Table 3 |
+| `Table_S6_external_transfer.csv` | per-patient composition, confidence, indeterminate fraction, agreement with the training-free reference, and Mahalanobis summary for the GSE290061 transfer | `exp/results/e12_external.csv` | §2.8 |
 
 ## Notes a reader will need
 
@@ -31,6 +33,19 @@ agreement claims only — never a truth claim.
 **S4.** Only the first row lands inside the pre-specified 15–25% band. That is a weakness of
 the threshold procedure, not a property of the data, and is documented as such in
 `protocol/02_threshold_selection.md`.
+
+**S5.** Harmony rows exist at 0% and 20% only (CPU budget); the missing levels are `n.a.` in
+Table 3, not zeros. All comparators share the same folds, injected label vectors, feature
+dimension and 100-epoch budget, so a row difference is attributable to the label rule or the
+embedding. `pca/conf_soft` is the reported arm and is the only row that improves at all four
+noise levels.
+
+**S6.** The external cohort has no per-cell three-state annotation, so `agree_with_fused`
+measures agreement with a training-free reference (the three-view rule recomputed on the
+external cells), not accuracy. `indet_frac_model` uses the discovery τ = 0.05 margin;
+`fused_indet_frac` is the reference's own indeterminate fraction. `maha_median` is distance
+to the discovery latent distribution; internal values are 6.49 (median), 8.93 (p90) and 12.94
+(p99), so all three patients sit between the internal 90th and 99th percentiles.
 
 ## Regenerating
 

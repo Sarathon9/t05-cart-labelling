@@ -203,6 +203,53 @@ carries the abstention-rule defect as an identified-but-unfixed problem rather t
 
 ---
 
+### D-16 · Strong baselines added, scVI substituted by Harmony
+
+**Specified.** Section 1 cites scVI, Harmony, co-teaching and GCE; the Results were to
+compare against all four.
+
+**Executed.** `exp/e11_baselines.py` runs GCE (q = 0.7), co-teaching (two networks, 80% keep,
+10 warm-up epochs) and a Harmony-corrected 50-d PCA under the identical backbone, folds,
+injected label vectors and 100-epoch budget (Table 3, S5). scVI was **not** run: `scvi-tools`
+could not be installed in the `t05` environment within a reasonable budget, and a CPU-only
+fit over 39,424 cells was judged too costly for the marginal information once Harmony already
+supplied the representation-level comparator. The omission is stated in the author notes and
+must be stated in the cover letter; the text does not claim scVI.
+
+**Effect.** GCE is inert (+0.003 at 0–20%, −0.004 at 30%); co-teaching is a mid-range effect
+(+0.017 at 10%, +0.015 at 20%) that vanishes at 0% and 30%; Harmony loses 1.7 and 1.0 points
+at 0% and 20%. The reported arm is the only one that improves at all four levels
+(+0.010/+0.019/+0.018/+0.019). These are new rows, not revisions of existing numbers.
+
+**Where reflected.** §2.5, Table 3, Discussion §3, S5, `e11_summary.json`.
+
+---
+
+### D-17 · External cohort added, and its endpoint is agreement rather than accuracy
+
+**Specified.** §2.7's text said "a genuine test requires the external cohorts described in
+Section 4"; the plan was GSE290061's three infusion-product samples, single transfer, no
+retraining.
+
+**Executed.** GSE290061 downloaded (`src/fetch_gse290061.py`, 559 MB) and built
+(`src/build_gse290061.py`, 82,772 cells). The frozen pipeline — discovery HVG order, mean and
+variance, PCA axes, confidence-cleaned classifier — was applied to 32,074 infusion-product
+cells without retraining. The three-view scores were recomputed on the external cells to give
+a training-free reference (`exp/e12_external_transfer.py`, `e12_summary.json`).
+
+**Limit that changes the claim.** GSE290061 provides no per-cell three-state annotation, so
+the endpoint is **agreement with the training-free reference (68–76%)**, not accuracy. The
+manuscript says this in §2.8, §3.1 and S6; it must not be quoted as "external validation".
+
+**Effect.** Agreement 68–76% per patient; exhausted fraction falls to 1.2–2.6% (discovery
+19.3%); the margin rule flags fewer cells indeterminate externally (3.5–5.5% vs 15.7%), i.e.
+it becomes quieter where transfer is least trustworthy; Mahalanobis medians 8.7–12.2 sit
+between the internal 90th (8.9) and 99th (12.9) percentiles.
+
+**Where reflected.** §2.8, §3, §3.1, §4.7, S6, `e12_summary.json`.
+
+---
+
 ## How to read this log
 
 The deviations fall into three kinds, and they should not be conflated:

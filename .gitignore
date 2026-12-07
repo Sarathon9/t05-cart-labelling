@@ -24,3 +24,7 @@ figs/**/*.tif
 # 临时与调试
 _tmp/
 *.log
+
+# 大缓存与断点续跑中间文件（可由脚本重建）
+exp/cache/
+*.partial.csv
