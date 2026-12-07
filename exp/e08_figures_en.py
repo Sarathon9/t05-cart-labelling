@@ -315,6 +315,102 @@ def fig7():
     save(fig, "Fig7_human_audit")
 
 
+def fig8():
+    """Fig. 8 — state-of-the-art comparators and external-cohort transfer."""
+    gain = _js("e11_summary.json").get("gain_vs_pca_hard", {})
+    ext = pd.read_csv(os.path.join(RES, "e12_external.csv"))
+    int_maha = np.load(os.path.join(RES, "e12_internal_maha.npy"))
+
+    fig, axs = plt.subplots(2, 2, figsize=(W2, 138 * MM))
+
+    # a — delta F1 vs PCA/hard
+    a = axs[0, 0]
+    rates = [0, 10, 20, 30]
+    series = [("GCE", "pca/gce", "#8C8C8C", "o"),
+              ("Co-teaching", "pca/coteaching", "#56B4E9", "s"),
+              ("Ours", "pca/conf_soft", "#D55E00", "D"),
+              ("Harmony", "harmony/hard", "#009E73", "^")]
+    for lab, key, col, mk in series:
+        ys = np.array([gain.get(key, {}).get(f"{r / 100:.1f}", np.nan) for r in rates],
+                      dtype=float)
+        if lab == "Harmony":
+            xs_h = [rates[i] for i in range(4) if not np.isnan(ys[i])]
+            yh = [ys[i] * 100 for i in range(4) if not np.isnan(ys[i])]
+            a.plot(xs_h, yh, marker=mk, color=col, lw=0.9, ms=3.2, ls="--",
+                   label="Harmony (2 levels)", clip_on=False)
+            continue
+        a.plot(rates, ys * 100, marker=mk, color=col, lw=1.0, ms=3.2,
+               label=lab, clip_on=False)
+    a.axhline(0, color="#4d4d4d", lw=0.6, ls=":")
+    a.set_xticks(rates)
+    a.set_xlabel("Injected label noise (%)")
+    a.set_ylabel("Δ macro-F1 vs PCA + hard (pp)")
+    a.legend(frameon=False, fontsize=6, loc="lower right", handlelength=1.2)
+    panel(a, "a", "State-of-the-art comparators")
+
+    # b — external composition
+    b = axs[0, 1]
+    groups = ["Discovery", "p1", "p2", "p3"]
+    eff, ex, mem = [33.1], [19.3], [47.6]
+    for p in ("p1", "p2", "p3"):
+        g = ext[ext.patient == p]
+        eff.append(float((g.pred == 0).mean()) * 100)
+        ex.append(float((g.pred == 1).mean()) * 100)
+        mem.append(float((g.pred == 2).mean()) * 100)
+    x = np.arange(len(groups))
+    b.bar(x, eff, color="#0072B2", width=0.68, label="Effector")
+    b.bar(x, ex, bottom=eff, color="#D55E00", width=0.68, label="Exhausted")
+    b.bar(x, mem, bottom=np.array(eff) + np.array(ex), color="#009E73", width=0.68, label="Memory")
+    b.set_xticks(x)
+    b.set_xticklabels(groups)
+    b.set_ylabel("Cells (%)")
+    b.set_ylim(0, 100)
+    b.legend(frameon=False, fontsize=6, ncol=1, loc="upper right")
+    for i, v in enumerate(ex):
+        b.text(i, eff[i] + v / 2 + 1.5, f"{v:.1f}", ha="center", va="center",
+               fontsize=6, color="white" if v >= 3 else "#1a1a1a")
+    panel(b, "b", "Composition after transfer")
+
+    # c — indeterminate fraction
+    c = axs[1, 0]
+    vals = [15.7] + [float(ext[ext.patient == p].indet.mean()) * 100 for p in ("p1", "p2", "p3")]
+    cols = ["#4d4d4d", "#56B4E9", "#E69F00", "#CC79A7"]
+    c.bar(np.arange(4), vals, color=cols, width=0.62)
+    c.set_xticks(np.arange(4))
+    c.set_xticklabels(groups)
+    c.set_ylabel("Indeterminate (%)")
+    c.set_ylim(0, 18)
+    for i, v in enumerate(vals):
+        c.text(i, v + 0.45, f"{v:.1f}", ha="center", fontsize=6)
+    c.axhline(15.7, color="#4d4d4d", lw=0.6, ls=":")
+    panel(c, "c", "Abstention off-distribution")
+
+    # d — Mahalanobis
+    d = axs[1, 1]
+    data = [int_maha]
+    labels = ["Discovery"]
+    for p in ("p1", "p2", "p3"):
+        data.append(ext[ext.patient == p].maha.to_numpy())
+        labels.append(p)
+    parts = d.violinplot(data, showextrema=False, widths=0.75)
+    for pc, col in zip(parts["bodies"], ["#4d4d4d", "#56B4E9", "#E69F00", "#CC79A7"]):
+        pc.set_facecolor(col)
+        pc.set_alpha(0.55)
+        pc.set_edgecolor("none")
+    for i, arr in enumerate(data):
+        d.plot([i + 1], [np.median(arr)], marker="_", color="k", ms=9, mew=1.0, ls="none")
+    d.axhline(np.percentile(int_maha, 99), color="#8C8C8C", lw=0.6, ls="--")
+    d.text(0.55, np.percentile(int_maha, 99) + 0.5, "internal p99", fontsize=5.8, color="#4d4d4d")
+    d.set_xticks(range(1, 5))
+    d.set_xticklabels(labels)
+    d.set_ylabel("Mahalanobis distance")
+    d.set_ylim(0, 22)
+    panel(d, "d", "Shift score by cohort")
+
+    fig.tight_layout(w_pad=1.6, h_pad=2.2)
+    save(fig, "Fig8_transfer")
+
+
 def fig2():
 
     counts, kap, dist, tau = _rd("e01_counts.csv"), _rd("e02_kappa.csv"), _rd("e02_dist.csv"), _rd("e02_tau.csv")
@@ -707,5 +803,5 @@ def fig6():
 
 if __name__ == "__main__":
     print("Rendering EN figures ...")
-    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8()
     print(f"done -> {FIG}")

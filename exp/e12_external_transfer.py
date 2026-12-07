@@ -150,6 +150,11 @@ indet_f = margin_f < TAU
 d2 = np.einsum("ij,jk,ik->i", Ze - mu_z, inv_cov, Ze - mu_z)
 maha = np.sqrt(np.maximum(d2, 0))
 
+# 内部参照分布（供 Fig. 8d 与 S6 对照）
+d2i = np.einsum("ij,jk,ik->i", Zi - mu_z, inv_cov, Zi - mu_z)
+np.save(os.path.join(RES, "e12_internal_maha.npy"),
+        np.sqrt(np.maximum(d2i, 0)).astype(np.float32))
+
 # ---------------------------------------------------------------- 汇总
 df = pd.DataFrame({
     "cell": ext.obs_names.to_numpy(),
