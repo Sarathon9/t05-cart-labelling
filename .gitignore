@@ -29,6 +29,9 @@ _tmp/
 exp/cache/
 *.partial.csv
 
+# Office 打开文档时生成的锁文件
+~$*
+
 # 本地编辑器、调试脚本与工具占位文件（不属公开代码）
 .vscode/
 _dbg_*.py
