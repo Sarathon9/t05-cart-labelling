@@ -2,12 +2,11 @@
 
 **Running head:** Label noise and reliability in CAR-T single-cell annotation
 
-**Authors:** [A1]^a^, [A2]^a^, [A3]^b^, [A4]^a,\*^
+**Authors:** Guye Jin^a^, Xinyan Zhang^a^
 
 ^a^ [Department, Institution, City, Postcode, China]
-^b^ [Department, Institution, City, Postcode, China]
 
-\* Corresponding author: [name], [email]
+**Corresponding author:** [name], [email]
 
 **Article type:** Research paper
 **Keywords:** CAR-T products; single-cell transcriptomics; label noise; confident learning; calibration; conformal prediction; reliability
@@ -204,9 +203,9 @@ Cell-state labels in CAR-T product single-cell data carry uncertainty that is st
 
 ## Declarations
 
-**CRediT authorship contribution statement.** [To be completed: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Software, Supervision, Validation, Visualization, Writing – original draft, Writing – review & editing, with initials per author.]
+**CRediT authorship contribution statement.** Guye Jin: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software, Validation, Visualization, Writing – original draft. Xinyan Zhang: Conceptualization, Project administration, Supervision, Writing – review & editing.
 
-**Funding.** [To be completed, or: This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.]
+**Funding.** This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 **Competing interests.** The authors declare no competing interests.
 

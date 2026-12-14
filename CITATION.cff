@@ -20,21 +20,14 @@ keywords:
   - conformal prediction
   - reproducibility
 
-# TODO before release: replace every [ ... ] placeholder below with the final
-# author list and order (must match the manuscript), and fill in the
-# repository-code and url fields once the GitHub repository and the Zenodo
-# DOI exist. Zenodo reads this file when a release is archived; if it is
-# wrong, the archived record inherits the error.
+# Author names and order are final. Still open: the affiliation string (both
+# authors currently share one placeholder) and the Zenodo DOI. Zenodo reads
+# this file when a release is archived; if it is wrong, the archived record
+# inherits the error.
 authors:
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
+  - family-names: "Jin"
+    given-names: "Guye"
     affiliation: "[Department, Institution, City, Postcode, China]"
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
-    affiliation: "[Department, Institution, City, Postcode, China]"
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
-    affiliation: "[Department, Institution, City, Postcode, China]"
-  - family-names: "[Family name]"
-    given-names: "[Given name]"
+  - family-names: "Zhang"
+    given-names: "Xinyan"
     affiliation: "[Department, Institution, City, Postcode, China]"
