@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code, the audit sheets or the frozen data splits, please cite the article below."
+title: "Label noise and the reliability boundary of CAR-T single-cell annotation"
+abstract: "Code, frozen leave-one-donor-out splits, blinded annotation sheets and per-fold result files for a study of label noise and prediction reliability in single-cell annotation of CAR-T infusion products."
+type: software
+license: MIT
+version: "v1.0.0"
+date-released: "2026-12-14"
+repository-code: "https://github.com/[account]/[repo]"
+url: "https://doi.org/[zenodo-doi]"
+keywords:
+  - single-cell transcriptomics
+  - CAR-T
+  - label noise
+  - confident learning
+  - calibration
+  - conformal prediction
+  - reproducibility
+
+# TODO before release: replace every [ ... ] placeholder below with the final
+# author list and order (must match the manuscript), and fill in the
+# repository-code and url fields once the GitHub repository and the Zenodo
+# DOI exist. Zenodo reads this file when a release is archived; if it is
+# wrong, the archived record inherits the error.
+authors:
+  - family-names: "[Family name]"
+    given-names: "[Given name]"
+    affiliation: "[Department, Institution, City, Postcode, China]"
+  - family-names: "[Family name]"
+    given-names: "[Given name]"
+    affiliation: "[Department, Institution, City, Postcode, China]"
+  - family-names: "[Family name]"
+    given-names: "[Given name]"
+    affiliation: "[Department, Institution, City, Postcode, China]"
+  - family-names: "[Family name]"
+    given-names: "[Given name]"
+    affiliation: "[Department, Institution, City, Postcode, China]"

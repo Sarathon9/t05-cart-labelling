@@ -214,7 +214,7 @@ Cell-state labels in CAR-T product single-cell data carry uncertainty that is st
 
 **Generative AI statement.** [To be completed if applicable per Elsevier policy.]
 
-**Data and code availability.** GSE145809 and GSE290061 are public under NCBI GEO. Analysis code, the pre-specified target definitions, the frozen data splits and the per-fold result files from which every figure and table is generated are available at [repository URL]. Splits are published as cell-level indices rather than as a processed matrix, so that a reader who downloads the same GEO series can reconstruct the exact training and test sets without transferring 1.8 GB.
+**Data and code availability.** GSE145809 and GSE290061 are public under NCBI GEO. Analysis code, the pre-specified target definitions, the frozen data splits, the blinded annotation sheets and the per-fold result files from which every figure and table is generated are archived at https://doi.org/[Zenodo DOI] (GitHub mirror https://github.com/[account]/[repo], MIT licence). Splits are published as cell-level indices rather than as a processed matrix, so that a reader who downloads the same GEO series can reconstruct the exact training and test sets without transferring 1.8 GB.
 
 ---
 
