@@ -6,8 +6,11 @@ type: software
 license: MIT
 version: "v1.0.0"
 date-released: "2026-12-14"
-repository-code: "https://github.com/[account]/[repo]"
-url: "https://doi.org/[zenodo-doi]"
+repository-code: "https://github.com/Sarathon9/t05-cart-labelling"
+# url: fill in once Zenodo has archived the v1.0.0 release, e.g.
+# url: "https://doi.org/10.5281/zenodo.XXXXXXX"
+# A placeholder in this field fails cff validation, so the key stays commented
+# out until the DOI exists.
 keywords:
   - single-cell transcriptomics
   - CAR-T
