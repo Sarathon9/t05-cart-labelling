@@ -89,7 +89,7 @@ A gradient-reversal layer [9] was inserted between the penultimate layer and a d
 
 ### 3.7 Calibration, conformal prediction and variance decomposition
 
-Probabilities were calibrated by temperature scaling [6], with a single temperature fitted on the held-out donor by minimising negative log-likelihood, and evaluated by expected calibration error with 15 equal-width bins.
+Probabilities were calibrated by temperature scaling [6], with a single temperature fitted by minimising negative log-likelihood on a calibration half of the two training donors, never on the test donor, and evaluated by expected calibration error (15 equal-width bins).
 
 Mondrian (donor-stratified) split conformal prediction [7] was applied at α = 0.1. In each fold the two training donors were split into a fitting half and a calibration half; nonconformity scores (one minus the probability assigned to the true class) were computed there, a quantile was taken per donor, and the maximum of those quantiles used. A single pooled quantile served as comparator. Because calibration and test donors differ, exchangeability does not hold and the coverage is an empirical transfer result rather than a finite-sample guarantee.
 
@@ -151,7 +151,7 @@ We are careful about what this licenses. It is a negative result on three donors
 
 ### 4.6 Prediction reliability can be bounded
 
-Three instruments serve one purpose: to state, per cell, how much the prediction should be trusted. Temperature scaling addresses overconfidence: expected calibration error is 0.152 averaged over the three held-out donors (0.128, 0.161, 0.167), and a single temperature of 2.1 fitted on the held-out donor reduces it to 0.022 (0.026, 0.014, 0.025) — a sevenfold reduction with one parameter and no change in accuracy (Fig. 4b).
+Three instruments state, per cell, how much the prediction should be trusted. Temperature scaling addresses overconfidence: expected calibration error is 0.152 averaged over the three held-out donors (0.128, 0.161, 0.167), and a single temperature of 2.1, fitted on a calibration split of the training donors, reduces it to 0.022 (0.026, 0.014, 0.025) — a sevenfold reduction with one parameter and no change in accuracy (Fig. 4b).
 
 Split conformal prediction addresses the decision, stratified by donor rather than by class: within each fold the two training donors are divided into a fitting and a calibration half, a quantile of the nonconformity score is taken per donor there, and the larger is used. At α = 0.1 this yields coverage of 89.4% against a nominal 90%, a deviation of −0.6 points, smaller than the −0.9 from a single pooled threshold, with mean set size 1.74 against 1.73 (Fig. 4a). The interpretation needs care, because this is where the guarantee is weaker than it appears: calibration cells come from two donors and test cells from a third, so exchangeability does not hold across the fold, and 89.4% is a transfer check rather than a theorem; a donor from a different manufacturing process would not inherit it. What the set formulation buys in practice is a rule needing no threshold tuning: a cell whose set holds two states is one the pipeline declines to commit on.
 
