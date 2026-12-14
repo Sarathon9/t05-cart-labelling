@@ -15,7 +15,7 @@ record of the full analysis; **do not submit it** — it exceeds the length and 
 | Section order | Intro, Related work, Methods, Results, Discussion, Conclusion | matches | OK |
 | Statement of Significance | ≤ 150 words, four columns, at end of Introduction | 149 words, four columns, end of §1 | OK |
 | Graphical abstract | required, ≥ 1328 px wide | 1665 × 581 px, 180 mm at 300 dpi | OK |
-| Data availability | repository link mandatory (Elsevier Option C) | statement written; **URL still a placeholder** | BLOCKED on user |
+| Data availability | repository link mandatory (Elsevier Option C) | statement names the archive; **DOI still a placeholder** | LOCAL REPO READY, NOT PUSHED |
 | References | volume / pages / DOI | all 18 checked against Crossref | OK |
 
 ## Files
@@ -54,9 +54,15 @@ Each figure exists as PDF (vector, preferred), PNG 300 dpi, and TIFF 300 dpi wit
 ## Still needed from the authors (cannot be automated)
 
 1. **Author list, affiliations, corresponding author e-mail.** Placeholders `[A1]`–`[A4]` at the top.
-2. **Public repository URL.** The Data availability statement has `[repository URL]`. GitHub is an
-   accepted repository under Elsevier's policy, but the link must resolve at submission — a local
-   git history is not sufficient.
+2. **Archive DOI — the only blocking item.** The repository side is finished: English `README.md`
+   with the reproduction order and a result-to-claim map, `LICENSE` (MIT, explicitly excluding the
+   GEO matrices), `CITATION.cff`, and a `.gitattributes` that pins `data/splits/*.csv` to raw bytes
+   so the sha256 values in `manifest.json` survive a Linux clone. A clean clone was verified: both
+   split digests match the manifest, no `.h5ad`/`.tar` is tracked, total 20 MB. What is missing is an
+   upstream: `git push` requires a GitHub account and a network that reaches github.com, and the
+   Zenodo DOI exists only after the first release. The statement already reads
+   `https://doi.org/[Zenodo DOI]`; fill that and the GitHub mirror URL in one pass, then update
+   `CITATION.cff`.
 3. **CRediT statement.** Role list is stubbed with the standard taxonomy; initials per author needed.
 4. **Funding statement.** Either the grant numbers or the "no specific grant" sentence, which is
    already drafted — confirm which.
