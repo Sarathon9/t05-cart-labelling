@@ -1,0 +1,12 @@
+# Line-ending policy.
+#
+# Default: let git normalise text to LF in the repository, which is what a
+# reader on any platform expects.
+#
+# Exception: data/splits/*.csv are locked byte-for-byte. manifest.json records
+# sha256 values that were computed on the CRLF bytes of the machine that created
+# the splits. With autocrlf on (the Windows default), git would store those files
+# as LF and a Linux reader would then compute a different digest, failing the one
+# check that proves the splits were not altered. `-text` disables all conversion
+# for these two files so every clone receives identical bytes.
+data/splits/*.csv -text
