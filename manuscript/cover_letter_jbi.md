@@ -1,6 +1,6 @@
 # Cover letter — Journal of Biomedical Informatics
 
-[Date]
+14 December 2026
 
 Dear Editors,
 

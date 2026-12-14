@@ -56,24 +56,29 @@ Each figure exists as PDF (vector, preferred), PNG 300 dpi, and TIFF 300 dpi wit
 ## State of the submission
 
 Settled and in the manuscript: two authors (Guye Jin, Xinyan Zhang), one shared affiliation, a
-corresponding author with e-mail, CRediT roles, and the "no specific grant" funding sentence. The
-repository is public at https://github.com/Sarathon9/t05-cart-labelling with tags `v1.0.0` and
-`v1.0.1` and a published release; `.zenodo.json` carries the archival metadata so that a Zenodo
-record, when one is created, cannot inherit placeholder fields.
+corresponding author with e-mail, CRediT roles, the "no specific grant" funding sentence, an
+ethics statement, a generative-AI statement and a data-availability statement that names the
+repository tag rather than a DOI that does not exist. The repository is public at
+https://github.com/Sarathon9/t05-cart-labelling with tags `v1.0.0` and `v1.0.1` and a published
+release; `.zenodo.json` carries the archival metadata so that a Zenodo record, when one is created,
+cannot inherit placeholder fields. No bracketed placeholder remains in the text.
 
-Open, in the order they block:
+Two statements were asserted rather than merely drafted, and the corresponding author should read
+them once before upload:
+
+1. **Ethics.** "required no ethics approval under institutional policy" is a claim about the
+   institution, not about the data. If that is not how the institution sees an audit performed on
+   public de-identified data by two in-house annotators, the sentence has to change.
+2. **Annotator identity.** Methods 3.9 now states that both annotators are authors of this work.
+   If either annotator is not an author, that clause must be rewritten to name the recruitment and
+   compensation instead.
+
+Open:
 
 1. **Archive DOI.** Zenodo's GitHub integration has not produced a record for either release, so
-   the statement names the GitHub URL instead of a DOI. Elsevier accepts a persistent repository
-   link under Option C; a DOI is preferable but can be added at proof stage. The DOI line is the
-   one remaining bracketed field in the text.
-2. **Ethics confirmation.** The sentence in Declarations states that the audit required no ethics
-   approval under institutional policy. The corresponding author has to be the one who asserts it,
-   because the audit used two human annotators on de-identified public data.
-3. **Generative-AI statement.** Left as a bracketed reminder. Elsevier requires the statement only
-   if such a tool was used, but an unfilled bracket must not reach the editorial office; either
-   fill it with the standard wording or delete the item.
-4. **Submission route.** The cover letter selects the subscription model. The OA fee applies only
+   the statement names the GitHub URL. Elsevier accepts a persistent repository link under Option
+   C; a DOI can be added at proof stage without changing the claim.
+2. **Submission route.** The cover letter selects the subscription model. The OA fee applies only
    if the open-access option is chosen in the submission system.
 
 Deliberately not done, and stated as such in the text: adjudication of the 129 product-cell
