@@ -28,3 +28,10 @@ _tmp/
 # 大缓存与断点续跑中间文件（可由脚本重建）
 exp/cache/
 *.partial.csv
+
+# 本地编辑器、调试脚本与工具占位文件（不属公开代码）
+.vscode/
+_dbg_*.py
+_bench.py
+_check_pdf.py
+.workbuddy_memory_placeholder
