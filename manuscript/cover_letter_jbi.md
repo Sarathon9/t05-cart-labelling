@@ -26,6 +26,6 @@ We would be glad to suggest reviewers with expertise in label-noise methods, unc
 
 Yours sincerely,
 
-[Corresponding author name]
-[Affiliation]
-[Email]
+Xinyan Zhang
+Shanghai University of Medicine & Health Sciences, Shanghai 201318, China
+2734945170@qq.com

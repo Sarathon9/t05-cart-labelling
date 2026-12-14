@@ -2,11 +2,11 @@
 
 **Running head:** Label noise and reliability in CAR-T single-cell annotation
 
-**Authors:** Guye Jin^a^, Xinyan Zhang^a^
+**Authors:** Guye Jin^a^, Xinyan Zhang^a,\*^
 
-^a^ [Department, Institution, City, Postcode, China]
+^a^ Shanghai University of Medicine & Health Sciences, Shanghai 201318, China
 
-**Corresponding author:** [name], [email]
+\* Corresponding author: Xinyan Zhang, 2734945170@qq.com
 
 **Article type:** Research paper
 **Keywords:** CAR-T products; single-cell transcriptomics; label noise; confident learning; calibration; conformal prediction; reliability
