@@ -4,7 +4,7 @@ title: "Label noise and the reliability boundary of CAR-T single-cell annotation
 abstract: "Code, frozen leave-one-donor-out splits, blinded annotation sheets and per-fold result files for a study of label noise and prediction reliability in single-cell annotation of CAR-T infusion products."
 type: software
 license: MIT
-version: "v1.0.0"
+version: "v1.0.1"
 date-released: "2026-12-14"
 repository-code: "https://github.com/Sarathon9/t05-cart-labelling"
 # url: fill in once Zenodo has archived the v1.0.0 release, e.g.
@@ -20,10 +20,11 @@ keywords:
   - conformal prediction
   - reproducibility
 
-# Author names and order are final. Still open: the affiliation string (both
-# authors currently share one placeholder) and the Zenodo DOI. Zenodo reads
-# this file when a release is archived; if it is wrong, the archived record
-# inherits the error.
+# Author names, order and affiliation are final and must stay in step with the
+# manuscript title page. Zenodo reads .zenodo.json in preference to this file
+# when a release is archived; the two must not contradict each other. The only
+# value still missing here is the DOI, which cannot exist until the first
+# archive has been made.
 authors:
   - family-names: "Jin"
     given-names: "Guye"

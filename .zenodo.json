@@ -1,0 +1,37 @@
+{
+  "title": "Code and results: label noise and the reliability boundary of single-cell annotation in CAR-T infusion products",
+  "description": "<p>Code, frozen leave-one-donor-out splits, blinded annotation sheets and per-fold result files for a study of label noise, calibration and the reliability boundary of single-cell annotation in CAR-T infusion products.</p><p>The archive contains the analysis scripts that regenerate every reported number, the frozen data splits (published as cell-level indices, with SHA-256 hashes recorded in <code>data/splits/manifest.json</code>), the two independent human annotation sheets, the per-fold result files, and the six main figures plus one supplementary figure of the manuscript.</p><p>Expression matrices are not redistributed. GSE145809 and GSE290061 are public under NCBI GEO and are retrieved by the scripts in <code>src/</code>.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "v1.0.1",
+  "publication_date": "2026-12-14",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Jin, Guye",
+      "affiliation": "Shanghai University of Medicine & Health Sciences, Shanghai 201318, China"
+    },
+    {
+      "name": "Zhang, Xinyan",
+      "affiliation": "Shanghai University of Medicine & Health Sciences, Shanghai 201318, China"
+    }
+  ],
+  "keywords": [
+    "single-cell transcriptomics",
+    "CAR-T",
+    "label noise",
+    "confident learning",
+    "calibration",
+    "conformal prediction",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Sarathon9/t05-cart-labelling",
+      "relation": "is identical to",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Expression matrices are not redistributed; GSE145809 and GSE290061 are public under NCBI GEO."
+}
