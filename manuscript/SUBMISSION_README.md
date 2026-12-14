@@ -12,10 +12,11 @@ record of the full analysis; **do not submit it** — it exceeds the length and 
 | Abstract | ≤ 300 words, structured (Objective/Methods/Results/Conclusion) | 297, four headed parts | OK |
 | Figures + tables | ≤ 8 | 6 figures + 2 tables | OK |
 | Keywords | 1–7 | 7 | OK |
+| Highlights | 3–5 bullets, ≤ 85 characters each | 5 bullets, 60–73 characters | OK — see `highlights_jbi.md` |
 | Section order | Intro, Related work, Methods, Results, Discussion, Conclusion | matches | OK |
 | Statement of Significance | ≤ 150 words, four columns, at end of Introduction | 149 words, four columns, end of §1 | OK |
 | Graphical abstract | required, ≥ 1328 px wide | 1665 × 581 px, 180 mm at 300 dpi | OK |
-| Data availability | repository link mandatory (Elsevier Option C) | statement names the archive; **DOI still a placeholder** | LOCAL REPO READY, NOT PUSHED |
+| Data availability | repository link mandatory (Elsevier Option C) | repository public, two releases published; DOI not yet issued, so the statement points at the GitHub URL | PARTIAL |
 | References | volume / pages / DOI | all 18 checked against Crossref | OK |
 
 ## Files
@@ -24,6 +25,7 @@ record of the full analysis; **do not submit it** — it exceeds the length and 
 |---|---|
 | `manuscript/manuscript_jbi.md` | **The submission text.** Sections 1–6, declarations, references, captions, Tables 1–2 |
 | `manuscript/cover_letter_jbi.md` | Cover letter |
+| `manuscript/highlights_jbi.md` | Five highlights, 60–73 characters each, with the manuscript location of every claim |
 | `figs/jbi/Fig1_framework.*` | Framework and gates (a, b) |
 | `figs/jbi/Fig2_labels.*` | Label layer (a–f) |
 | `figs/jbi/Fig3_noise_and_pruning.*` | Noise estimation and cleaning gain (a–e) |
@@ -51,32 +53,32 @@ Each figure exists as PDF (vector, preferred), PNG 300 dpi, and TIFF 300 dpi wit
 - Figures renumbered: old Fig. 4 (donor) and Fig. 6 (boundary) merged into the new Fig. 5; the audit
   figure became Fig. S1; the sample-composition table became Table S7.
 
-## Still needed from the authors (cannot be automated)
+## State of the submission
 
-1. **Author list, affiliations, corresponding author e-mail.** Placeholders `[A1]`–`[A4]` at the top.
-2. **Archive DOI — the only blocking item.** The repository side is finished: English `README.md`
-   with the reproduction order and a result-to-claim map, `LICENSE` (MIT, explicitly excluding the
-   GEO matrices), `CITATION.cff`, and a `.gitattributes` that pins `data/splits/*.csv` to raw bytes
-   so the sha256 values in `manifest.json` survive a Linux clone. A clean clone was verified: both
-   split digests match the manifest, no `.h5ad`/`.tar` is tracked, total 20 MB. What is missing is an
-   upstream: `git push` requires a GitHub account and a network that reaches github.com, and the
-   Zenodo DOI exists only after the first release. The statement already reads
-   `https://doi.org/[Zenodo DOI]`; fill that and the GitHub mirror URL in one pass, then update
-   `CITATION.cff`.
-3. **CRediT statement.** Role list is stubbed with the standard taxonomy; initials per author needed.
-4. **Funding statement.** Either the grant numbers or the "no specific grant" sentence, which is
-   already drafted — confirm which.
-5. **Ethics statement.** Drafted as "public de-identified data, no new human-subjects data"; the
-   corresponding author must confirm the institutional position, since the audit used human
-   annotators.
-6. **Annotator identity disclosure.** Methods 3.9 states the blinding but not whether either
-   annotator is an author. Reviewers of label-audit papers ask this; decide and we insert one clause.
-7. **Adjudication of the 129 product-cell disagreements.** Currently reported as agreement, never as
-   truth. A third reader would let the audit claim correctness on a subset; without it, the
-   limitation stands as written.
-8. **Generative-AI statement**, if any AI tool was used beyond routine spelling/grammar.
-9. **APC route.** Subscription model is selected in the cover letter; confirm at submission so the
-   OA fee is not applied by default.
+Settled and in the manuscript: two authors (Guye Jin, Xinyan Zhang), one shared affiliation, a
+corresponding author with e-mail, CRediT roles, and the "no specific grant" funding sentence. The
+repository is public at https://github.com/Sarathon9/t05-cart-labelling with tags `v1.0.0` and
+`v1.0.1` and a published release; `.zenodo.json` carries the archival metadata so that a Zenodo
+record, when one is created, cannot inherit placeholder fields.
+
+Open, in the order they block:
+
+1. **Archive DOI.** Zenodo's GitHub integration has not produced a record for either release, so
+   the statement names the GitHub URL instead of a DOI. Elsevier accepts a persistent repository
+   link under Option C; a DOI is preferable but can be added at proof stage. The DOI line is the
+   one remaining bracketed field in the text.
+2. **Ethics confirmation.** The sentence in Declarations states that the audit required no ethics
+   approval under institutional policy. The corresponding author has to be the one who asserts it,
+   because the audit used two human annotators on de-identified public data.
+3. **Generative-AI statement.** Left as a bracketed reminder. Elsevier requires the statement only
+   if such a tool was used, but an unfilled bracket must not reach the editorial office; either
+   fill it with the standard wording or delete the item.
+4. **Submission route.** The cover letter selects the subscription model. The OA fee applies only
+   if the open-access option is chosen in the submission system.
+
+Deliberately not done, and stated as such in the text: adjudication of the 129 product-cell
+disagreements (the audit claims agreement, never truth), and any scVI baseline (the comparison is
+limited to the three implemented and to the representation control).
 
 ## Regenerating the artefacts
 
