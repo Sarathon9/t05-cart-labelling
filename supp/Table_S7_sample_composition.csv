@@ -1,0 +1,5 @@
+Compartment,Donors,Cells after QC,T-cell fraction,Principal non-T content
+Leukapheresis (starting material),3,17026,62.5%,"B cells 17.1%, NK 3.8%, monocytes 1.3%"
+"CAR-T product, unstimulated",3,18273,99.6%,trace NK and B cells
+"CAR-T product, antigen-stimulated",3,21151,99.7%,trace other cells
+Total,3,56450,88.4%,—

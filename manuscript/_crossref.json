@@ -1,0 +1,1351 @@
+[
+ {
+  "title": [
+   "CD19-specific Chimeric Antigen Receptor-Modified (CAR)-T cell Therapy for the Treatment of Chronic Lymphocytic Leukemia in the Ibrutinib Era"
+  ],
+  "container-title": [
+   "Immunotherapy"
+  ],
+  "volume": "10",
+  "page": "251-254",
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     2,
+     9
+    ]
+   ]
+  },
+  "DOI": "10.2217/imt-2017-0162",
+  "type": "journal-article",
+  "author": [
+   {
+    "given": "Kevin A.",
+    "family": "Hay",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Fred Hutchinson Cancer Research Center, Seattle, WA98109, USA"
+     },
+     {
+      "name": "Department of Medicine, University of British Columbia, Vancouver, BC,\u00a0V5Z 1M9, Canada"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   },
+   {
+    "given": "Cameron J.",
+    "family": "Turtle",
+    "sequence": "additional",
+    "affiliation": [
+     {
+      "name": "Fred Hutchinson Cancer Research Center, Seattle, WA98109, USA"
+     },
+     {
+      "name": "Department of Medicine, University of Washington, Seattle, WA98195, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Characteristics of anti-CD19 CAR T cell infusion products associated with efficacy and toxicity in patients with large B cell lymphomas"
+  ],
+  "container-title": [
+   "Nature Medicine"
+  ],
+  "volume": "26",
+  "page": "1878-1887",
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     10,
+     5
+    ]
+   ]
+  },
+  "DOI": "10.1038/s41591-020-1061-7",
+  "type": "journal-article",
+  "author": [
+   {
+    "given": "Qing",
+    "family": "Deng",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9277-2507",
+    "authenticated-orcid": false,
+    "given": "Guangchun",
+    "family": "Han",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-6498-5230",
+    "authenticated-orcid": false,
+    "given": "Nahum",
+    "family": "Puebla-Osorio",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-2000-8144",
+    "authenticated-orcid": false,
+    "given": "Man Chun John",
+    "family": "Ma",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-7445-1459",
+    "authenticated-orcid": false,
+    "given": "Paolo",
+    "family": "Strati",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Beth",
+    "family": "Chasen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Enyu",
+    "family": "Dai",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Minghao",
+    "family": "Dang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3736-8621",
+    "authenticated-orcid": false,
+    "given": "Neeraj",
+    "family": "Jain",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Haopeng",
+    "family": "Yang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Yuanxin",
+    "family": "Wang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-5760-5797",
+    "authenticated-orcid": false,
+    "given": "Shaojun",
+    "family": "Zhang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ruiping",
+    "family": "Wang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Runzhe",
+    "family": "Chen",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jordan",
+    "family": "Showell",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Sreejoyee",
+    "family": "Ghosh",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Sridevi",
+    "family": "Patchva",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-3813-8032",
+    "authenticated-orcid": false,
+    "given": "Qi",
+    "family": "Zhang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Ryan",
+    "family": "Sun",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Frederick",
+    "family": "Hagemeister",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Luis",
+    "family": "Fayad",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Felipe",
+    "family": "Samaniego",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Hans C.",
+    "family": "Lee",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-6071-8610",
+    "authenticated-orcid": false,
+    "given": "Loretta J.",
+    "family": "Nastoupil",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Nathan",
+    "family": "Fowler",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "R.",
+    "family": "Eric Davis",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Jason",
+    "family": "Westin",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-1045-4914",
+    "authenticated-orcid": false,
+    "given": "Sattva S.",
+    "family": "Neelapu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-9380-0266",
+    "authenticated-orcid": false,
+    "given": "Linghua",
+    "family": "Wang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-6309-9472",
+    "authenticated-orcid": false,
+    "given": "Michael R.",
+    "family": "Green",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Faculty Opinions recommendation of Defining T Cell States Associated with Response to Checkpoint Immunotherapy in Melanoma."
+  ],
+  "container-title": [
+   "Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2020,
+     1,
+     30
+    ]
+   ]
+  },
+  "DOI": "10.3410/f.734323237.793570389",
+  "type": "dataset",
+  "author": [
+   {
+    "given": "George",
+    "family": "Tsokos",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Center for Life Sciences, Beth Israel Deaconess Medical Center, Harvard Medical School, USA"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Confident Learning: Estimating Uncertainty in Dataset Labels"
+  ],
+  "container-title": [
+   "Journal of Artificial Intelligence Research"
+  ],
+  "volume": "70",
+  "page": "1373-1411",
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     4,
+     14
+    ]
+   ]
+  },
+  "DOI": "10.1613/jair.1.12125",
+  "type": "journal-article",
+  "author": [
+   {
+    "given": "Curtis",
+    "family": "Northcutt",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lu",
+    "family": "Jiang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Isaac",
+    "family": "Chuang",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "DOI": "10.1016/j.neunet.2025.108172",
+  "type": "journal-article",
+  "page": "108172",
+  "title": [
+   "Newton\u2013Puiseux analysis for interpretability and calibration of complex-valued neural networks"
+  ],
+  "volume": "195",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-8399-7509",
+    "authenticated-orcid": false,
+    "given": "Piotr",
+    "family": "Migus",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "container-title": [
+   "Neural Networks"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     3
+    ]
+   ]
+  },
+  "article-number": "108172"
+ },
+ {
+  "title": [
+   "Noise-robust voice conversion with domain adversarial training"
+  ],
+  "container-title": [
+   "Neural Networks"
+  ],
+  "volume": "148",
+  "page": "74-84",
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     4
+    ]
+   ]
+  },
+  "DOI": "10.1016/j.neunet.2022.01.003",
+  "type": "journal-article",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-4168-9655",
+    "authenticated-orcid": false,
+    "given": "Hongqiang",
+    "family": "Du",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Lei",
+    "family": "Xie",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Haizhou",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Improved Categorical Cross-Entropy Loss for Training Deep Neural Networks with\u00a0Noisy Labels"
+  ],
+  "container-title": [
+   "Lecture Notes in Computer Science",
+   "Pattern Recognition and Computer Vision"
+  ],
+  "page": "78-89",
+  "issued": {
+   "date-parts": [
+    [
+     2021
+    ]
+   ]
+  },
+  "DOI": "10.1007/978-3-030-88013-2_7",
+  "type": "book-chapter",
+  "author": [
+   {
+    "given": "Panle",
+    "family": "Li",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Xiaohui",
+    "family": "He",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Dingjun",
+    "family": "Song",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Zihao",
+    "family": "Ding",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Mengjia",
+    "family": "Qiao",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Xijie",
+    "family": "Cheng",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Runchuan",
+    "family": "Li",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Tri-Robust Learning: Robust Multi-Neural Networks Against Extremely Noisy Labels"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2024
+    ]
+   ]
+  },
+  "DOI": "10.2139/ssrn.4911734",
+  "type": "posted-content",
+  "author": [
+   {
+    "given": "Yirui",
+    "family": "Li",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-4955-9270",
+    "authenticated-orcid": true,
+    "given": "Junwen",
+    "family": "Duan",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Zhe",
+    "family": "Qu",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Expanding the coverage of regulons from high-confidence prior knowledge for accurate estimation of transcription factor activities"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2023,
+     4,
+     1
+    ]
+   ]
+  },
+  "DOI": "10.1101/2023.03.30.534849",
+  "type": "posted-content",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-9710-1865",
+    "authenticated-orcid": false,
+    "given": "Sophia",
+    "family": "M\u00fcller-Dott",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-6456-6463",
+    "authenticated-orcid": false,
+    "given": "Eirini",
+    "family": "Tsirvouli",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-5713-1058",
+    "authenticated-orcid": false,
+    "given": "Miguel",
+    "family": "V\u00e1zquez",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-0087-371X",
+    "authenticated-orcid": false,
+    "given": "Ricardo O.",
+    "family": "Ramirez Flores",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1004-3923",
+    "authenticated-orcid": false,
+    "given": "Pau",
+    "family": "Badia-i-Mompel",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-3264-6028",
+    "authenticated-orcid": false,
+    "given": "Robin",
+    "family": "Fallegger",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-3941-4257",
+    "authenticated-orcid": false,
+    "given": "Astrid",
+    "family": "L\u00e6greid",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-8552-8976",
+    "authenticated-orcid": false,
+    "given": "Julio",
+    "family": "Saez-Rodriguez",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "decoupleR: ensemble of computational methods to infer biological activities from omics data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2022,
+     7,
+     28
+    ]
+   ]
+  },
+  "DOI": "10.7490/f1000research.1119067.1",
+  "type": "posted-content",
+  "author": [
+   {
+    "given": "Pau",
+    "family": "Badia-i-Mompel",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "harmony: Fast, Sensitive, and Accurate Integration of Single Cell Data"
+  ],
+  "container-title": [
+   "CRAN: Contributed Packages"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2021,
+     6,
+     2
+    ]
+   ]
+  },
+  "DOI": "10.32614/cran.package.harmony",
+  "type": "dataset",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-3978-0134",
+    "authenticated-orcid": true,
+    "given": "Nikolaos",
+    "family": "Patikas",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-0743-4835",
+    "authenticated-orcid": true,
+    "given": "Hongcheng",
+    "family": "Yao",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0003-4848-3948",
+    "authenticated-orcid": true,
+    "given": "Ilya",
+    "family": "Korsunsky",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0001-8895-5239",
+    "authenticated-orcid": true,
+    "given": "Martin",
+    "family": "Hemberg",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-0518-7674",
+    "authenticated-orcid": true,
+    "given": "Nghia",
+    "family": "Millard",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-0212-5451",
+    "authenticated-orcid": true,
+    "given": "Jean",
+    "family": "Fan",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-2843-6370",
+    "authenticated-orcid": true,
+    "given": "Kamil",
+    "family": "Slowikowski",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "ORCID": "https://orcid.org/0000-0002-1901-8265",
+    "authenticated-orcid": true,
+    "given": "Soumya",
+    "family": "Raychaudhuri",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Scanpy for analysis of large-scale single-cell gene expression data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     8,
+     9
+    ]
+   ]
+  },
+  "DOI": "10.1101/174029",
+  "type": "posted-content",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-8760-7838",
+    "authenticated-orcid": false,
+    "given": "F. Alexander",
+    "family": "Wolf",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Philipp",
+    "family": "Angerer",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Fabian J.",
+    "family": "Theis",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Scrublet: computational identification of cell doublets in single-cell transcriptomic data"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2018,
+     7,
+     9
+    ]
+   ]
+  },
+  "DOI": "10.1101/357368",
+  "type": "posted-content",
+  "author": [
+   {
+    "given": "Samuel L.",
+    "family": "Wolock",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Romain",
+    "family": "Lopez",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Allon M.",
+    "family": "Klein",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Measuring Statistical Dependence with Hilbert-Schmidt Norms"
+  ],
+  "container-title": [
+   "Lecture Notes in Computer Science",
+   "Algorithmic Learning Theory"
+  ],
+  "page": "63-77",
+  "issued": {
+   "date-parts": [
+    [
+     2005
+    ]
+   ]
+  },
+  "DOI": "10.1007/11564089_7",
+  "type": "book-chapter",
+  "author": [
+   {
+    "given": "Arthur",
+    "family": "Gretton",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Olivier",
+    "family": "Bousquet",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Alex",
+    "family": "Smola",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Bernhard",
+    "family": "Sch\u00f6lkopf",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "Faculty Opinions recommendation of Deep generative modeling for single-cell transcriptomics."
+  ],
+  "container-title": [
+   "Faculty Opinions \u2013 Post-Publication Peer Review of the Biomedical Literature"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2019,
+     7,
+     8
+    ]
+   ]
+  },
+  "DOI": "10.3410/f.734522090.793562309",
+  "type": "dataset",
+  "author": [
+   {
+    "ORCID": "https://orcid.org/0000-0002-2419-1943",
+    "authenticated-orcid": true,
+    "given": "Fabian",
+    "family": "Theis",
+    "sequence": "first",
+    "affiliation": [
+     {
+      "name": "Helmholtz Zentrum M\u00fcnchen, Institute of Computational Biology, Germany"
+     }
+    ],
+    "role": [
+     {
+      "role": "author",
+      "vocabulary": "crossref"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": [
+   "5 Test set reuse"
+  ],
+  "container-title": [
+   "The Emerging Science of Machine Learning Benchmarks"
+  ],
+  "page": "75-90",
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     31
+    ]
+   ]
+  },
+  "DOI": "10.1515/9780691284309-008",
+  "type": "book-chapter"
+ }
+]

@@ -56,3 +56,13 @@ python supp/make_supplementary.py
 The script is deliberately dumb — it joins and reshapes, it does not recompute. If a number
 here disagrees with the manuscript, the result file changed and the figure/text must be
 regenerated too, not just this table.
+
+## S7 — Sample composition
+
+| File | Content | Source | Used in |
+|---|---|---|---|
+| `Table_S7_sample_composition.csv` | Cells per compartment after quality control, T-cell fraction, principal non-T content | `data/interim/gse145809_qc.h5ad` (obs counts) | Main text §4.1; previously main-text Table 1, moved to supplement to meet the JBI limit of eight display items |
+
+Cell counts in this table (17,026 / 18,273 / 21,151; total 56,450) were re-derived from the
+quality-controlled object and match the main text exactly. The T-cell fractions and non-T
+content are the values reported in the first version of the manuscript.
